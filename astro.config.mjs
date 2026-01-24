@@ -4,7 +4,7 @@ import tailwind from '@astrojs/tailwind';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://ludoc.github.io',
+  site: 'https://Lucasdoreac.github.io',
   base: '/gravity-falls-arg',
   integrations: [
     react(),
