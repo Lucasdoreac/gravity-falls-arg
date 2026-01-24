@@ -1,0 +1,110 @@
+---
+import '../styles/global.css';
+import Navigation from '../components/Navigation.astro';
+import Footer from '../components/Footer.astro';
+import { getTranslation, type Locale } from '../i18n';
+
+interface Props {
+  title?: string;
+  description?: string;
+  locale?: Locale;
+}
+
+const {
+  title,
+  description,
+  locale = 'pt-br'
+} = Astro.props;
+
+const t = getTranslation(locale);
+const pageTitle = title ? `${title} | ${t.site.title}` : t.site.title;
+const pageDescription = description || t.site.description;
+---
+
+<!DOCTYPE html>
+<html lang={locale} class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={pageDescription} />
+    <meta name="author" content={t.site.author} />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/images/og-image.png" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#FFD700" />
+
+    <title>{pageTitle}</title>
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <!-- Scanlines Overlay -->
+    <div class="scanlines pointer-events-none fixed inset-0 z-50"></div>
+
+    <!-- Navigation -->
+    <Navigation locale={locale} />
+
+    <!-- Main Content -->
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <Footer locale={locale} />
+
+    <!-- Easter Egg Script -->
+    <script>
+      // Konami Code Easter Egg
+      const konamiCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'KeyB', 'KeyA'];
+      let konamiIndex = 0;
+
+      document.addEventListener('keydown', (e) => {
+        if (e.code === konamiCode[konamiIndex]) {
+          konamiIndex++;
+          if (konamiIndex === konamiCode.length) {
+            // Trigger glitch effect
+            document.body.classList.add('glitch-active');
+            setTimeout(() => {
+              document.body.classList.remove('glitch-active');
+              alert('REALITY IS AN ILLUSION. THE UNIVERSE IS A HOLOGRAM. BUY GOLD. BYE!');
+            }, 500);
+            konamiIndex = 0;
+          }
+        } else {
+          konamiIndex = 0;
+        }
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .glitch-active {
+    animation: glitch-screen 0.5s ease-in-out;
+  }
+
+  @keyframes glitch-screen {
+    0%, 100% { transform: translate(0); filter: hue-rotate(0deg); }
+    10% { transform: translate(-5px, 5px); filter: hue-rotate(90deg); }
+    20% { transform: translate(5px, -5px); filter: hue-rotate(180deg); }
+    30% { transform: translate(-5px, -5px); filter: hue-rotate(270deg); }
+    40% { transform: translate(5px, 5px); filter: hue-rotate(360deg); }
+    50% { transform: translate(-5px, 5px); filter: hue-rotate(90deg); }
+    60% { transform: translate(5px, -5px); filter: hue-rotate(180deg); }
+    70% { transform: translate(-5px, -5px); filter: hue-rotate(270deg); }
+    80% { transform: translate(5px, 5px); filter: hue-rotate(360deg); }
+    90% { transform: translate(-5px, 5px); filter: hue-rotate(90deg); }
+  }
+</style>

@@ -1,0 +1,357 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import { getTranslation } from '../../i18n';
+
+const locale = 'pt-br';
+const t = getTranslation(locale);
+
+const bookFeatures = [
+  {
+    title: 'Perspectiva do Bill',
+    description: 'O livro é narrado pelo próprio Bill Cipher, oferecendo sua visão distorcida dos eventos.',
+    icon: '👁️',
+  },
+  {
+    title: 'Novos Puzzles',
+    description: 'Cifras e quebra-cabeças completamente novos, alguns ainda não resolvidos pela comunidade.',
+    icon: '🧩',
+  },
+  {
+    title: 'Arte Exclusiva',
+    description: 'Ilustrações originais e conceitos nunca vistos do universo de Gravity Falls.',
+    icon: '🎨',
+  },
+  {
+    title: 'Páginas Interativas',
+    description: 'Elementos físicos como páginas dobráveis, envelopes selados e muito mais.',
+    icon: '📜',
+  },
+];
+
+const newCiphers = [
+  {
+    name: 'Theraprism Cipher',
+    description: 'Uma cifra baseada em cores, onde cada cor representa uma letra diferente.',
+    status: 'Parcialmente resolvida',
+  },
+  {
+    name: 'Dimensional Cipher',
+    description: 'Relacionada aos símbolos do Nightmare Realm.',
+    status: 'Em investigação',
+  },
+  {
+    name: 'Bill\'s Eye Cipher',
+    description: 'Padrões escondidos nas ilustrações do olho de Bill.',
+    status: 'Teorias em progresso',
+  },
+];
+
+const argEvents = [
+  {
+    date: 'Julho 2024',
+    event: 'Lançamento do livro anunciado',
+    description: 'Alex Hirsch anuncia o Book of Bill nas redes sociais.',
+  },
+  {
+    date: 'Agosto 2024',
+    event: 'Primeiros puzzles descobertos',
+    description: 'Fãs começam a encontrar cifras nas páginas de preview.',
+  },
+  {
+    date: 'Outubro 2024',
+    event: 'Lançamento oficial',
+    description: 'O livro é lançado mundialmente.',
+  },
+  {
+    date: 'Dezembro 2024',
+    event: 'ARG de emails',
+    description: 'Emails misteriosos começam a ser enviados para fãs que registraram seus livros.',
+  },
+  {
+    date: '2025+',
+    event: 'Investigação contínua',
+    description: 'A comunidade continua decifrando novos segredos.',
+  },
+];
+---
+
+<MainLayout title="Book of Bill" locale={locale}>
+  <!-- Header -->
+  <section class="py-16 px-4 text-center bg-gradient-to-b from-red-900/10 to-transparent">
+    <h1 class="font-display text-4xl md:text-5xl lg:text-6xl text-cipher-gold mb-4">
+      The Book of Bill
+    </h1>
+    <p class="text-lg text-cipher-text/70 max-w-2xl mx-auto mb-4">
+      O mais novo capítulo nos mistérios de Gravity Falls
+    </p>
+    <div class="inline-flex items-center gap-2 bg-red-500/10 border border-red-500/30 rounded-full px-4 py-2">
+      <span class="w-2 h-2 bg-red-500 rounded-full animate-pulse"></span>
+      <span class="text-sm text-red-400">ARG em andamento</span>
+    </div>
+  </section>
+
+  <!-- Book Visual -->
+  <section class="py-12 px-4">
+    <div class="max-w-4xl mx-auto">
+      <div class="card bg-red-900/10 border-red-500/20">
+        <div class="flex flex-col md:flex-row items-center gap-8">
+          <!-- Book Cover Visual -->
+          <div class="flex-shrink-0">
+            <div class="w-48 h-64 bg-gradient-to-br from-yellow-500 via-yellow-400 to-yellow-600 rounded-lg shadow-xl flex items-center justify-center relative overflow-hidden">
+              <!-- Bill Cipher Design -->
+              <svg viewBox="0 0 100 120" class="w-32 h-40">
+                <polygon
+                  points="50,5 95,95 5,95"
+                  fill="#1a1a2e"
+                  stroke="#0a0a0a"
+                  stroke-width="2"
+                />
+                <ellipse cx="50" cy="55" rx="18" ry="22" fill="#e0e0e0" />
+                <ellipse cx="50" cy="55" rx="10" ry="15" fill="#1a1a2e" />
+                <rect x="30" y="-5" width="40" height="5" fill="#1a1a2e"/>
+                <rect x="35" y="-25" width="30" height="20" fill="#1a1a2e"/>
+              </svg>
+              <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+            </div>
+          </div>
+
+          <!-- Book Info -->
+          <div class="flex-1">
+            <h2 class="font-display text-2xl text-cipher-gold mb-4">Sobre o Livro</h2>
+            <p class="text-cipher-text/80 mb-4">
+              Lançado em 2024, "The Book of Bill" é escrito da perspectiva do próprio Bill Cipher.
+              O livro contém novos segredos, cifras inéditas e um ARG que continua revelando
+              mistérios até hoje.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-xs bg-cipher-gold/10 text-cipher-gold px-3 py-1 rounded-full">
+                2024
+              </span>
+              <span class="text-xs bg-cipher-gold/10 text-cipher-gold px-3 py-1 rounded-full">
+                Alex Hirsch
+              </span>
+              <span class="text-xs bg-cipher-gold/10 text-cipher-gold px-3 py-1 rounded-full">
+                Disney Hyperion
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="py-12 px-4 bg-cipher-dark/30">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="font-display text-2xl text-cipher-gold mb-8 text-center">
+        O Que Torna Este Livro Especial
+      </h2>
+
+      <div class="grid md:grid-cols-2 gap-4">
+        {bookFeatures.map((feature) => (
+          <div class="card hover:border-cipher-gold/50 transition-all duration-300">
+            <div class="flex items-start gap-4">
+              <span class="text-3xl">{feature.icon}</span>
+              <div>
+                <h3 class="text-lg text-cipher-gold mb-2">{feature.title}</h3>
+                <p class="text-cipher-text/70 text-sm">{feature.description}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- New Ciphers -->
+  <section class="py-12 px-4">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="font-display text-2xl text-cipher-gold mb-8 text-center">
+        Novas Cifras Introduzidas
+      </h2>
+
+      <div class="space-y-4">
+        {newCiphers.map((cipher) => (
+          <div class="card">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <h3 class="text-lg text-cipher-gold mb-1">{cipher.name}</h3>
+                <p class="text-cipher-text/70 text-sm">{cipher.description}</p>
+              </div>
+              <span class={`text-xs px-3 py-1 rounded-full whitespace-nowrap ${
+                cipher.status.includes('resolvida')
+                  ? 'bg-green-500/20 text-green-400'
+                  : cipher.status.includes('investigação')
+                  ? 'bg-yellow-500/20 text-yellow-400'
+                  : 'bg-blue-500/20 text-blue-400'
+              }`}>
+                {cipher.status}
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-6 p-4 bg-cipher-gold/5 border border-cipher-gold/20 rounded-lg">
+        <p class="text-cipher-text/70 text-sm text-center">
+          ⚠️ Muitos segredos ainda estão sendo descobertos. Visite a
+          <a href="https://gravityfalls.fandom.com/wiki/The_Book_of_Bill" target="_blank" rel="noopener" class="text-cipher-gold hover:underline">
+            Wiki de Gravity Falls
+          </a>
+          para atualizações.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARG Timeline -->
+  <section class="py-12 px-4 bg-cipher-dark/30">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="font-display text-2xl text-cipher-gold mb-8 text-center">
+        Linha do Tempo do ARG
+      </h2>
+
+      <div class="relative">
+        <div class="absolute left-8 top-0 bottom-0 w-0.5 bg-cipher-gold/20"></div>
+
+        <div class="space-y-6">
+          {argEvents.map((event, index) => (
+            <div class="relative pl-20">
+              <div class={`absolute left-6 w-4 h-4 rounded-full border-2 ${
+                index === argEvents.length - 1
+                  ? 'bg-red-500 border-red-500 animate-pulse'
+                  : 'bg-cipher-gold border-cipher-gold'
+              }`}></div>
+
+              <div class="card">
+                <span class="text-sm text-cipher-gold font-mono">{event.date}</span>
+                <h3 class="font-medium text-cipher-text mt-1">{event.event}</h3>
+                <p class="text-cipher-text/70 text-sm mt-1">{event.description}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Community Resources -->
+  <section class="py-12 px-4">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="font-display text-2xl text-cipher-gold mb-6 text-center">
+        Recursos da Comunidade
+      </h2>
+
+      <div class="grid md:grid-cols-2 gap-4">
+        <a
+          href="https://gravityfalls.fandom.com/wiki/The_Book_of_Bill"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="card hover:border-cipher-gold/50 transition-all duration-300 group"
+        >
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">📚</span>
+            <div>
+              <h3 class="text-cipher-gold group-hover:text-cipher-orange transition-colors">
+                Gravity Falls Wiki
+              </h3>
+              <p class="text-cipher-text/70 text-sm">Documentação completa do livro</p>
+            </div>
+          </div>
+        </a>
+
+        <a
+          href="https://www.reddit.com/r/gravityfalls"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="card hover:border-cipher-gold/50 transition-all duration-300 group"
+        >
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">💬</span>
+            <div>
+              <h3 class="text-cipher-gold group-hover:text-cipher-orange transition-colors">
+                r/gravityfalls
+              </h3>
+              <p class="text-cipher-text/70 text-sm">Discussões e teorias da comunidade</p>
+            </div>
+          </div>
+        </a>
+
+        <a
+          href="https://discord.gg/gravityfalls"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="card hover:border-cipher-gold/50 transition-all duration-300 group"
+        >
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">🎮</span>
+            <div>
+              <h3 class="text-cipher-gold group-hover:text-cipher-orange transition-colors">
+                Discord
+              </h3>
+              <p class="text-cipher-text/70 text-sm">Servidor oficial de fãs</p>
+            </div>
+          </div>
+        </a>
+
+        <a
+          href="https://twitter.com/_AlexHirsch"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="card hover:border-cipher-gold/50 transition-all duration-300 group"
+        >
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">🐦</span>
+            <div>
+              <h3 class="text-cipher-gold group-hover:text-cipher-orange transition-colors">
+                Alex Hirsch
+              </h3>
+              <p class="text-cipher-text/70 text-sm">Criador oficial no Twitter/X</p>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Warning -->
+  <section class="py-8 px-4">
+    <div class="max-w-4xl mx-auto">
+      <div class="card bg-red-500/5 border-red-500/20">
+        <div class="flex items-start gap-4">
+          <span class="text-2xl">⚠️</span>
+          <div>
+            <h3 class="text-red-400 font-medium mb-2">Cuidado com Spoilers</h3>
+            <p class="text-cipher-text/70 text-sm">
+              O Book of Bill contém revelações significativas sobre o universo de Gravity Falls.
+              Se você ainda não assistiu a série completa, recomendamos fazer isso antes de
+              explorar o conteúdo do livro.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bill Quote -->
+  <section class="py-12 px-4 bg-cipher-dark/30">
+    <div class="max-w-4xl mx-auto text-center">
+      <blockquote class="text-2xl text-cipher-gold font-display">
+        "REMEMBER: REALITY IS AN ILLUSION,<br/>
+        THE UNIVERSE IS A HOLOGRAM,<br/>
+        BUY GOLD, BYEEE!"
+      </blockquote>
+      <p class="text-cipher-muted mt-4">— Bill Cipher</p>
+    </div>
+  </section>
+
+  <!-- Hidden Cipher -->
+  <section class="py-8 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <p class="text-cipher-muted text-xs font-mono">
+        <!-- Atbash: BILL LIVES -->
+        YROOGLMVH
+      </p>
+    </div>
+  </section>
+</MainLayout>

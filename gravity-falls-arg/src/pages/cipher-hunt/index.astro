@@ -1,0 +1,306 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import { getTranslation } from '../../i18n';
+
+const locale = 'pt-br';
+const t = getTranslation(locale);
+
+const timeline = [
+  {
+    date: '20 de Julho, 2016',
+    title: 'O Início',
+    description: 'Alex Hirsch posta uma foto misteriosa no Twitter com a legenda "My work here is done". A imagem mostra a estátua do Bill Cipher em uma floresta.',
+    type: 'start',
+  },
+  {
+    date: '21 de Julho, 2016',
+    title: 'Primeira Pista',
+    description: 'Fãs descobrem um quebra-cabeça de 2000 peças escondido na St. James Park, Londres. O quebra-cabeça, quando montado, revela coordenadas.',
+    type: 'clue',
+  },
+  {
+    date: '22 de Julho, 2016',
+    title: 'O Porco Perdido',
+    description: 'Um número de telefone é descoberto. Ao ligar, uma gravação de "Waddles perdido" fornece a próxima pista, levando a uma caixa de correio em Monument Valley.',
+    type: 'clue',
+  },
+  {
+    date: '24 de Julho, 2016',
+    title: 'Pistas no Japão',
+    description: 'Uma pista é encontrada em uma loja de anime em Akihabara, Tokyo. A comunidade global se une para resolver puzzles em múltiplos continentes.',
+    type: 'international',
+  },
+  {
+    date: '26 de Julho, 2016',
+    title: 'Rússia Entra no Jogo',
+    description: 'Pistas são descobertas em São Petersburgo, Rússia. Um fã encontra uma cápsula do tempo enterrada com mais instruções.',
+    type: 'international',
+  },
+  {
+    date: '28 de Julho, 2016',
+    title: 'Confusion Hill',
+    description: 'A trilha leva a Confusion Hill, uma atração turística na Califórnia. Uma senha secreta ("shmebulock") revela o local final.',
+    type: 'clue',
+  },
+  {
+    date: '2 de Agosto, 2016',
+    title: 'A Estátua é Encontrada!',
+    description: 'A estátua do Bill Cipher é descoberta em uma floresta em Reedsport, Oregon. Milhares de fãs celebram o fim da caça.',
+    type: 'end',
+  },
+];
+
+const treasureItems = [
+  'Estátua do Bill Cipher em tamanho real',
+  'Réplica do Diário 3 assinada por Alex Hirsch',
+  'Fotos exclusivas da equipe de produção',
+  'Carta pessoal de Alex Hirsch aos fãs',
+  'Pins e memorabilia oficial',
+  'USB com conteúdo exclusivo',
+];
+
+const locations = [
+  { city: 'Londres, UK', description: 'St. James Park - Quebra-cabeça de 2000 peças' },
+  { city: 'Monument Valley, EUA', description: 'Caixa de correio com mensagem de Waddles' },
+  { city: 'Tokyo, Japão', description: 'Loja de anime em Akihabara' },
+  { city: 'São Petersburgo, Rússia', description: 'Cápsula do tempo enterrada' },
+  { city: 'Confusion Hill, CA', description: 'Atração turística com senha secreta' },
+  { city: 'Reedsport, Oregon', description: 'Local final da estátua do Bill Cipher' },
+];
+---
+
+<MainLayout title={t.cipherHunt.title} locale={locale}>
+  <!-- Hero -->
+  <section class="py-16 px-4 text-center bg-gradient-to-b from-cipher-gold/5 to-transparent">
+    <h1 class="font-display text-4xl md:text-5xl lg:text-6xl text-cipher-gold mb-4">
+      {t.cipherHunt.title}
+    </h1>
+    <p class="text-lg text-cipher-text/70 max-w-2xl mx-auto mb-8">
+      {t.cipherHunt.subtitle}
+    </p>
+    <div class="inline-flex items-center gap-2 bg-cipher-dark/50 border border-cipher-gold/30 rounded-full px-4 py-2">
+      <span class="w-2 h-2 bg-cipher-green rounded-full animate-pulse"></span>
+      <span class="text-sm text-cipher-text/70">Julho - Agosto 2016</span>
+    </div>
+  </section>
+
+  <!-- Introduction -->
+  <section class="py-12 px-4">
+    <div class="max-w-4xl mx-auto">
+      <div class="card">
+        <p class="text-cipher-text/80 leading-relaxed text-lg">
+          {t.cipherHunt.intro}
+        </p>
+        <p class="text-cipher-text/70 mt-4">
+          A caça envolveu milhares de fãs em mais de 6 países, resolvendo quebra-cabeças,
+          decodificando mensagens e viajando para locais específicos. Foi uma das maiores
+          caças ao tesouro de mídia da história.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="py-16 px-4 bg-cipher-dark/30">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="font-display text-3xl text-cipher-gold mb-8 text-center">
+        {t.cipherHunt.timeline.title}
+      </h2>
+
+      <div class="relative">
+        <!-- Timeline Line -->
+        <div class="absolute left-8 top-0 bottom-0 w-0.5 bg-cipher-gold/20"></div>
+
+        <div class="space-y-8">
+          {timeline.map((event, index) => (
+            <div class="relative pl-20">
+              <!-- Timeline Dot -->
+              <div class={`absolute left-6 w-4 h-4 rounded-full border-2 ${
+                event.type === 'start' ? 'bg-cipher-green border-cipher-green' :
+                event.type === 'end' ? 'bg-cipher-gold border-cipher-gold' :
+                event.type === 'international' ? 'bg-cipher-orange border-cipher-orange' :
+                'bg-cipher-dark border-cipher-gold'
+              }`}></div>
+
+              <div class="card">
+                <div class="flex flex-wrap items-center gap-2 mb-2">
+                  <span class="text-sm text-cipher-gold font-mono">{event.date}</span>
+                  {event.type === 'international' && (
+                    <span class="text-xs bg-cipher-orange/20 text-cipher-orange px-2 py-0.5 rounded">
+                      Internacional
+                    </span>
+                  )}
+                </div>
+                <h3 class="font-display text-xl text-cipher-text mb-2">{event.title}</h3>
+                <p class="text-cipher-text/70 text-sm">{event.description}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map Section -->
+  <section class="py-16 px-4">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="font-display text-3xl text-cipher-gold mb-8 text-center">
+        Localizações Globais
+      </h2>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {locations.map((loc, index) => (
+          <div class="card hover:border-cipher-gold/50 transition-all duration-300">
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 bg-cipher-gold/10 rounded-full flex items-center justify-center flex-shrink-0">
+                <span class="text-cipher-gold font-mono text-sm">{index + 1}</span>
+              </div>
+              <div>
+                <h3 class="font-medium text-cipher-gold mb-1">{loc.city}</h3>
+                <p class="text-sm text-cipher-text/70">{loc.description}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- World Map Visual -->
+      <div class="mt-8 card bg-cipher-black/50 p-8">
+        <div class="text-center text-cipher-muted">
+          <svg viewBox="0 0 800 400" class="w-full max-w-3xl mx-auto opacity-50">
+            <!-- Simplified world map outline -->
+            <path
+              d="M100,200 Q150,150 200,180 T300,160 T400,170 T500,160 T600,180 T700,170"
+              fill="none"
+              stroke="#FFD700"
+              stroke-width="1"
+            />
+            <!-- Location markers -->
+            <circle cx="280" cy="140" r="6" fill="#FFD700" class="animate-pulse" /> <!-- London -->
+            <circle cx="170" cy="200" r="6" fill="#FFD700" class="animate-pulse" /> <!-- US West -->
+            <circle cx="150" cy="180" r="6" fill="#FFD700" class="animate-pulse" /> <!-- Oregon -->
+            <circle cx="620" cy="160" r="6" fill="#FFD700" class="animate-pulse" /> <!-- Tokyo -->
+            <circle cx="380" cy="130" r="6" fill="#FFD700" class="animate-pulse" /> <!-- Russia -->
+          </svg>
+          <p class="text-sm mt-4">6 países • 4 continentes • 13 dias</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Treasure -->
+  <section class="py-16 px-4 bg-cipher-dark/30">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="font-display text-3xl text-cipher-gold mb-8 text-center">
+        O Tesouro Encontrado
+      </h2>
+
+      <div class="card">
+        <p class="text-cipher-text/80 mb-6">
+          Quando a estátua foi encontrada em Reedsport, Oregon, os fãs descobriram
+          não apenas a estátua do Bill Cipher, mas também um baú com tesouros especiais:
+        </p>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          {treasureItems.map((item) => (
+            <div class="flex items-center gap-3 bg-cipher-black/30 rounded-lg p-4">
+              <span class="text-cipher-gold">✦</span>
+              <span class="text-cipher-text/80">{item}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Statue -->
+  <section class="py-16 px-4">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="font-display text-3xl text-cipher-gold mb-8 text-center">
+        A Estátua do Bill Cipher
+      </h2>
+
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <div class="card bg-cipher-gold/5">
+          <div class="aspect-square bg-cipher-dark rounded-lg flex items-center justify-center">
+            <svg viewBox="0 0 200 220" class="w-48 h-56">
+              <polygon
+                points="100,10 190,180 10,180"
+                fill="#FFD700"
+                stroke="#1a1a2e"
+                stroke-width="3"
+              />
+              <ellipse cx="100" cy="100" rx="30" ry="35" fill="#1a1a2e" />
+              <ellipse cx="100" cy="100" rx="24" ry="28" fill="#e0e0e0" />
+              <ellipse cx="100" cy="100" rx="12" ry="18" fill="#1a1a2e" />
+              <rect x="60" y="0" width="80" height="8" fill="#1a1a2e" rx="2"/>
+              <rect x="70" y="-40" width="60" height="40" fill="#1a1a2e" rx="3"/>
+            </svg>
+          </div>
+          <p class="text-center text-sm text-cipher-muted mt-4">
+            Representação artística da estátua
+          </p>
+        </div>
+
+        <div class="space-y-6">
+          <div class="card">
+            <h3 class="text-lg text-cipher-gold mb-2">Localização Atual</h3>
+            <p class="text-cipher-text/70 text-sm">
+              A estátua original foi encontrada em uma floresta em Reedsport, Oregon.
+              Após ser encontrada, foi movida várias vezes para protegê-la de vandalismo.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3 class="text-lg text-cipher-gold mb-2">Características</h3>
+            <ul class="text-cipher-text/70 text-sm space-y-1">
+              <li>• Altura: aproximadamente 1 metro</li>
+              <li>• Material: Concreto e metal</li>
+              <li>• Peso: Muito pesada para mover facilmente</li>
+              <li>• Detalhes: Olho, cartola e gravata borboleta</li>
+            </ul>
+          </div>
+
+          <div class="card bg-cipher-gold/5 border-cipher-gold/30">
+            <h3 class="text-lg text-cipher-gold mb-2">A Placa</h3>
+            <p class="font-mono text-sm text-cipher-text/80">
+              "Congratulations, you found the treasure!<br/>
+              Bill Cipher, 2012-2016"
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Legacy -->
+  <section class="py-16 px-4 bg-cipher-dark/30">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="font-display text-3xl text-cipher-gold mb-6">
+        O Legado
+      </h2>
+      <p class="text-cipher-text/80 mb-8 max-w-2xl mx-auto">
+        A Cipher Hunt de 2016 continua sendo uma das maiores e mais bem-sucedidas
+        caças ao tesouro de ARG da história. Ela demonstrou o poder das comunidades
+        de fãs e a dedicação que Alex Hirsch tem pelos seus seguidores.
+      </p>
+
+      <div class="card inline-block">
+        <blockquote class="text-cipher-orange italic">
+          "The fans are the true heroes of Gravity Falls."
+        </blockquote>
+        <p class="text-cipher-muted text-sm mt-2">— Alex Hirsch, 2016</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hidden Message -->
+  <section class="py-8 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <p class="text-cipher-muted text-xs font-mono tracking-widest">
+        <!-- Caesar: THE HUNT NEVER ENDS -->
+        WKH KXQW QHYHU HQGV
+      </p>
+    </div>
+  </section>
+</MainLayout>

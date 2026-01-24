@@ -1,0 +1,511 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import { getTranslation } from '../../i18n';
+
+const locale = 'pt-br';
+const t = getTranslation(locale);
+
+const season1Episodes = [
+  {
+    number: 1,
+    title: 'Tourist Trapped',
+    cipher: 'caesar',
+    cryptogram: 'ZHOFRPH WR JUDYLWB IDOOV',
+    decoded: 'WELCOME TO GRAVITY FALLS',
+    whisper: '"Three letters back" (Três letras para trás)',
+  },
+  {
+    number: 2,
+    title: 'The Legend of the Gobblewonker',
+    cipher: 'caesar',
+    cryptogram: 'QHAW ZHHN: UHWXUQ WR EXWW LVODQG',
+    decoded: 'NEXT WEEK: RETURN TO BUTT ISLAND',
+    whisper: '"Three letters back"',
+  },
+  {
+    number: 3,
+    title: 'Headhunters',
+    cipher: 'caesar',
+    cryptogram: 'KH\'V VWLOO LQ WKH YHQWV',
+    decoded: "HE'S STILL IN THE VENTS",
+    whisper: '"Three letters back"',
+  },
+  {
+    number: 4,
+    title: 'The Hand That Rocks the Mabel',
+    cipher: 'caesar',
+    cryptogram: 'FDUOD, ZKB ZRQW BRX FDOO PH?',
+    decoded: 'CARLA, WHY WONT YOU CALL ME?',
+    whisper: '"Three letters back"',
+  },
+  {
+    number: 5,
+    title: 'The Inconveniencing',
+    cipher: 'caesar',
+    cryptogram: 'RQZDUGV DRVKLPD!',
+    decoded: 'ONWARDS AOSHIMA!',
+    whisper: '"Three letters back"',
+  },
+  {
+    number: 6,
+    title: 'Dipper vs. Manliness',
+    cipher: 'caesar',
+    cryptogram: 'PU. FDHVDULDQ ZLOO EH RXW QHAW ZHHN. IUHHB LV LQ FKDUJH',
+    decoded: 'MR. CAESARIAN WILL BE OUT NEXT WEEK. FREEVY IS IN CHARGE',
+    whisper: '"Three letters back"',
+  },
+  {
+    number: 7,
+    title: 'Double Dipper',
+    cipher: 'atbash',
+    cryptogram: 'KZKVI QZN WRKKVI KZMGB NVZH HFM YVZNH',
+    decoded: 'PAPER JAM DIPPER PANTY MEAS SUN BEAMS',
+    whisper: '"Switch A with Z" (Troque A com Z)',
+  },
+  {
+    number: 8,
+    title: 'Irrational Treasure',
+    cipher: 'atbash',
+    cryptogram: 'V. KOFIRYFH GIRTIV',
+    decoded: 'E. PLURIBUS TRIGUE',
+    whisper: '"Switch A with Z"',
+  },
+  {
+    number: 9,
+    title: 'The Time Traveler\'s Pig',
+    cipher: 'atbash',
+    cryptogram: 'MLG S.T. DVOOH ZKKILEVW',
+    decoded: 'NOT H.G. WELLS APPROVED',
+    whisper: '"Switch A with Z"',
+  },
+  {
+    number: 10,
+    title: 'Fight Fighters',
+    cipher: 'atbash',
+    cryptogram: 'HLIIB WRYYVG YFG BLFI DVMWB RH RM ZMLGSVI XZHGOV',
+    decoded: 'SORRY DIBBET BUT YOUR WENDY IS IN ANOTHER CASTLE',
+    whisper: '"Switch A with Z"',
+  },
+  {
+    number: 11,
+    title: 'Little Dipper',
+    cipher: 'atbash',
+    cryptogram: 'GSRWW WRYYVG NFHG WRV',
+    decoded: 'THEDD DIBBET MUST DIE',
+    whisper: '"Switch A with Z"',
+  },
+  {
+    number: 12,
+    title: 'Summerween',
+    cipher: 'atbash',
+    cryptogram: 'YILFTSG GL BLF YB OVGGVIHGSIVV',
+    decoded: 'BROUGHT TO YOU BY LETTERSTHREE',
+    whisper: '"Switch A with Z"',
+  },
+  {
+    number: 13,
+    title: 'Boss Mabel',
+    cipher: 'atbash',
+    cryptogram: 'YLHHV NZYVO RH ZHZOZMWVI BVHH',
+    decoded: 'BOSSE MABEL IS ASALANDER YESS',
+    whisper: '"Switch A with Z"',
+  },
+  {
+    number: 14,
+    title: 'Bottomless Pit!',
+    cipher: 'a1z26',
+    cryptogram: '14-5-24-20 21-16: "6-15-15-20-2-15-20 20-23-15"',
+    decoded: 'NEXT UP: "FOOTBOT TWO"',
+    whisper: '"26 letters" (26 letras)',
+  },
+  {
+    number: 15,
+    title: 'The Deep End',
+    cipher: 'a1z26',
+    cryptogram: '22-9-22-1 12-15-19 16-1-20-15-19',
+    decoded: 'VIVA LOS PATOS',
+    whisper: '"26 letters"',
+  },
+  {
+    number: 16,
+    title: 'Carpet Diem',
+    cipher: 'a1z26',
+    cryptogram: '2-21-20 23-8-15 19-20-15-12-5 20-8-5 3-1-16-5-18-19',
+    decoded: 'BUT WHO STOLE THE CAPERS',
+    whisper: '"26 letters"',
+  },
+  {
+    number: 17,
+    title: 'Boyz Crazy',
+    cipher: 'a1z26',
+    cryptogram: '8-5-1-18-20-19',
+    decoded: 'HEARTS',
+    whisper: '"26 letters"',
+  },
+  {
+    number: 18,
+    title: 'Land Before Swine',
+    cipher: 'a1z26',
+    cryptogram: '2-9-7 8-5-14-18-25 6-15-18-11-19 14-9-7-8-20',
+    decoded: 'BIG HENRY FORKS NIGHT',
+    whisper: '"26 letters"',
+  },
+  {
+    number: 19,
+    title: 'Dreamscaperers',
+    cipher: 'a1z26',
+    cryptogram: '20-15 2-5 3-15-14-20-9-14-21-5-4',
+    decoded: 'TO BE CONTINUED',
+    whisper: '"26 letters"',
+  },
+  {
+    number: 20,
+    title: 'Gideon Rises',
+    cipher: 'combined',
+    cryptogram: '18-1-14-4-15-14',
+    decoded: 'RANDOM',
+    whisper: '"26 letters" / Combinada',
+  },
+];
+
+const season2Episodes = [
+  {
+    number: 1,
+    title: 'Scary-oke',
+    keyword: 'WIDTHSIXFINGERSHAND',
+    cryptogram: 'JLSS FQQP CEB RPKE CEB NAQR',
+    decoded: 'PEEK THRU THE HOLE IN THE TREE',
+    whisper: '"I\'m watching you nerds" (Estou observando vocês, nerds)',
+  },
+  {
+    number: 2,
+    title: 'Into the Bunker',
+    keyword: 'MABELEVISION',
+    cryptogram: 'BXGQXHS PMMB FW DEXU',
+    decoded: 'WELCOME BACK TO FEAR',
+    whisper: '"I\'m watching you nerds"',
+  },
+  {
+    number: 3,
+    title: 'The Golf War',
+    keyword: 'PERCEPSHUN',
+    cryptogram: 'ZMQ EOAI EZQQML FE YLA',
+    decoded: 'AND THEN WAFFLE IS EAT',
+    whisper: '"I\'m watching you nerds"',
+  },
+  {
+    number: 4,
+    title: 'Sock Opera',
+    keyword: 'SCHEDULES',
+    cryptogram: 'OVFA FD XILXPQK JFIAFWQP',
+    decoded: 'BILL IS WATCHING EVERYONE',
+    whisper: '"I\'m watching you nerds"',
+  },
+  {
+    number: 5,
+    title: 'Soos and the Real Girl',
+    keyword: 'BEWARB',
+    cryptogram: 'MN YTVGQY',
+    decoded: 'DO BETTER',
+    whisper: '"I\'m watching you nerds"',
+  },
+  {
+    number: 6,
+    title: 'Little Gift Shop of Horrors',
+    keyword: 'NONCANON',
+    cryptogram: 'KLFR N PFFQ',
+    decoded: 'HAND A FOOT',
+    whisper: '"I\'m watching you nerds"',
+  },
+  {
+    number: 7,
+    title: 'Society of the Blind Eye',
+    keyword: 'ERASE',
+    cryptogram: 'GSPHU IUX LS HYL JFJ',
+    decoded: 'BRING ME THE RIFT DID',
+    whisper: '"I\'m watching you nerds"',
+  },
+  {
+    number: 8,
+    title: "Blendin's Game",
+    keyword: 'CAPACITOR',
+    cryptogram: 'VVKF GCKPNLR TIFXAQ',
+    decoded: 'TIME HEIST BEGINS',
+    whisper: '"I\'m watching you nerds"',
+  },
+  {
+    number: 9,
+    title: 'The Love God',
+    keyword: 'GOATANDAPIG',
+    cryptogram: 'NWLP YBKG PBY GTWMT',
+    decoded: 'NEXT YEAR IS GONNA',
+    whisper: '"I\'m watching you nerds"',
+  },
+  {
+    number: 10,
+    title: 'Northwest Mansion Mystery',
+    keyword: 'CURSED',
+    cryptogram: 'YXQJQG FYI XSDI GTWWZ',
+    decoded: 'VENGEF ULN ORDT HWEST',
+    whisper: '"I\'m watching you nerds"',
+  },
+  {
+    number: 11,
+    title: 'Not What He Seems',
+    keyword: 'STANFORD',
+    cryptogram: 'LWHNLQZ JGGR EGVH',
+    decoded: 'STANLEY TOOK OVER',
+    whisper: '"I\'m watching you nerds"',
+  },
+  {
+    number: 12,
+    title: 'A Tale of Two Stans',
+    keyword: 'SIXER',
+    cryptogram: 'SMOI NVXG DJYH',
+    decoded: 'FOUR MORE DAYS',
+    whisper: '"I\'m watching you nerds"',
+  },
+  {
+    number: 13,
+    title: 'Dungeons, Dungeons, and More Dungeons',
+    keyword: 'WHATEVS',
+    cryptogram: 'I SVLJ WL HFVEV',
+    decoded: 'I WANT TO LIVE',
+    whisper: '"I\'m watching you nerds"',
+  },
+  {
+    number: 14,
+    title: 'The Stanchurian Candidate',
+    keyword: 'VISLUMBRAR',
+    cryptogram: 'MXUOL QDVRG TXRFN',
+    decoded: 'MAYOR QUICK FRAUD',
+    whisper: '"I\'m watching you nerds"',
+  },
+  {
+    number: 15,
+    title: 'The Last Mabelcorn',
+    keyword: 'SCHMENDRICK',
+    cryptogram: 'UQHWRJSIG QBCIHV',
+    decoded: 'SOMETHING BRIGHT',
+    whisper: '"I\'m watching you nerds"',
+  },
+  {
+    number: 16,
+    title: 'Roadside Attraction',
+    keyword: 'PINES',
+    cryptogram: 'VRMQ WIEO QDCQ',
+    decoded: 'FIND STAN NEXT',
+    whisper: '"I\'m watching you nerds"',
+  },
+  {
+    number: 17,
+    title: 'Dipper and Mabel vs. the Future',
+    keyword: 'BLUEBOOK',
+    cryptogram: 'SIYF LI OWWZC LZWWD',
+    decoded: 'GAME IS RIGGED WRONG',
+    whisper: '"I\'m watching you nerds"',
+  },
+  {
+    number: 18,
+    title: 'Weirdmageddon Part 1',
+    keyword: 'CIPHERART',
+    cryptogram: 'QEB DRBPQ QL DQFMXKV',
+    decoded: 'THE GUEST TO GTIMANP',
+    whisper: '"I\'m watching you nerds"',
+  },
+  {
+    number: 19,
+    title: 'Weirdmageddon Part 2: Escape from Reality',
+    keyword: 'FINALEXAM',
+    cryptogram: 'VWKFK LV VFDUHV',
+    decoded: 'THERE IS SCARES',
+    whisper: '"I\'m watching you nerds"',
+  },
+  {
+    number: 20,
+    title: 'Weirdmageddon Part 3: Take Back The Falls',
+    keyword: 'AXOLOTL',
+    cryptogram: 'FKDUOLH',
+    decoded: 'BYEBYE',
+    whisper: '"Goodbye Gravity Falls" (Adeus Gravity Falls)',
+  },
+];
+---
+
+<MainLayout title={t.episodes.title} locale={locale}>
+  <!-- Header -->
+  <section class="py-16 px-4 text-center">
+    <h1 class="font-display text-4xl md:text-5xl lg:text-6xl text-cipher-gold mb-4">
+      {t.episodes.title}
+    </h1>
+    <p class="text-lg text-cipher-text/70 max-w-2xl mx-auto">
+      {t.episodes.subtitle}
+    </p>
+  </section>
+
+  <!-- Season Navigation -->
+  <section class="sticky top-16 z-30 bg-cipher-black/90 backdrop-blur-md border-b border-cipher-gold/20 py-4 px-4">
+    <div class="max-w-6xl mx-auto flex justify-center gap-4">
+      <a
+        href="#season1"
+        class="px-6 py-2 rounded font-medium transition-all duration-300 bg-cipher-gold/10 text-cipher-gold hover:bg-cipher-gold/20"
+      >
+        {t.episodes.season1}
+      </a>
+      <a
+        href="#season2"
+        class="px-6 py-2 rounded font-medium transition-all duration-300 bg-cipher-gold/10 text-cipher-gold hover:bg-cipher-gold/20"
+      >
+        {t.episodes.season2}
+      </a>
+    </div>
+  </section>
+
+  <!-- Season 1 -->
+  <section id="season1" class="py-16 px-4 scroll-mt-32">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="font-display text-3xl text-cipher-gold mb-8 flex items-center gap-4">
+        <span class="w-12 h-12 bg-cipher-gold/10 rounded-lg flex items-center justify-center text-2xl">1</span>
+        {t.episodes.season1}
+      </h2>
+      <p class="text-cipher-text/70 mb-8">
+        A Temporada 1 usa três tipos de cifra: Caesar (E1-6), Atbash (E7-13) e A1Z26 (E14-19). O episódio final usa uma cifra combinada.
+      </p>
+
+      <div class="grid gap-4">
+        {season1Episodes.map((ep) => (
+          <div class="card hover:border-cipher-gold/50 transition-all duration-300">
+            <div class="flex flex-col md:flex-row md:items-center gap-4">
+              <!-- Episode Number -->
+              <div class="flex-shrink-0">
+                <div class="w-14 h-14 bg-cipher-gold/10 rounded-lg flex items-center justify-center">
+                  <span class="font-display text-xl text-cipher-gold">E{ep.number.toString().padStart(2, '0')}</span>
+                </div>
+              </div>
+
+              <!-- Episode Info -->
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2 mb-2">
+                  <h3 class="font-medium text-cipher-text">{ep.title}</h3>
+                  <span class={`text-xs px-2 py-1 rounded font-mono ${
+                    ep.cipher === 'caesar' ? 'bg-blue-500/20 text-blue-400' :
+                    ep.cipher === 'atbash' ? 'bg-purple-500/20 text-purple-400' :
+                    ep.cipher === 'a1z26' ? 'bg-green-500/20 text-green-400' :
+                    'bg-orange-500/20 text-orange-400'
+                  }`}>
+                    {ep.cipher.toUpperCase()}
+                  </span>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-2 text-sm">
+                  <div>
+                    <span class="text-cipher-muted">{t.episodes.cryptogram}:</span>
+                    <code class="ml-2 text-cipher-orange font-mono text-xs break-all">{ep.cryptogram}</code>
+                  </div>
+                  <div>
+                    <span class="text-cipher-muted">{t.episodes.decoded}:</span>
+                    <code class="ml-2 text-cipher-green font-mono text-xs">{ep.decoded}</code>
+                  </div>
+                </div>
+
+                <p class="text-xs text-cipher-muted mt-2">
+                  {t.episodes.whisper}: <span class="text-cipher-gold">{ep.whisper}</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Season 2 -->
+  <section id="season2" class="py-16 px-4 bg-cipher-dark/30 scroll-mt-32">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="font-display text-3xl text-cipher-gold mb-8 flex items-center gap-4">
+        <span class="w-12 h-12 bg-cipher-gold/10 rounded-lg flex items-center justify-center text-2xl">2</span>
+        {t.episodes.season2}
+      </h2>
+      <p class="text-cipher-text/70 mb-8">
+        Toda a Temporada 2 usa a cifra de Vigenère. Cada episódio tem uma palavra-chave única escondida na animação.
+      </p>
+
+      <div class="grid gap-4">
+        {season2Episodes.map((ep) => (
+          <div class="card hover:border-cipher-gold/50 transition-all duration-300">
+            <div class="flex flex-col md:flex-row md:items-center gap-4">
+              <!-- Episode Number -->
+              <div class="flex-shrink-0">
+                <div class="w-14 h-14 bg-cipher-gold/10 rounded-lg flex items-center justify-center">
+                  <span class="font-display text-xl text-cipher-gold">E{ep.number.toString().padStart(2, '0')}</span>
+                </div>
+              </div>
+
+              <!-- Episode Info -->
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2 mb-2">
+                  <h3 class="font-medium text-cipher-text">{ep.title}</h3>
+                  <span class="text-xs px-2 py-1 rounded font-mono bg-red-500/20 text-red-400">
+                    VIGENÈRE
+                  </span>
+                </div>
+
+                <div class="mb-2">
+                  <span class="text-cipher-muted text-sm">{t.episodes.keyword}:</span>
+                  <code class="ml-2 text-cipher-gold font-mono text-sm">{ep.keyword}</code>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-2 text-sm">
+                  <div>
+                    <span class="text-cipher-muted">{t.episodes.cryptogram}:</span>
+                    <code class="ml-2 text-cipher-orange font-mono text-xs break-all">{ep.cryptogram}</code>
+                  </div>
+                  <div>
+                    <span class="text-cipher-muted">{t.episodes.decoded}:</span>
+                    <code class="ml-2 text-cipher-green font-mono text-xs">{ep.decoded}</code>
+                  </div>
+                </div>
+
+                <p class="text-xs text-cipher-muted mt-2">
+                  {t.episodes.whisper}: <span class="text-cipher-gold">{ep.whisper}</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Theme Song Whispers -->
+  <section class="py-16 px-4">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="font-display text-2xl text-cipher-gold mb-6 text-center">
+        Sussurros do Tema de Abertura
+      </h2>
+      <p class="text-center text-cipher-text/70 mb-8">
+        No final do tema de abertura, há um sussurro tocado ao contrário. Quando invertido, revela mensagens diferentes.
+      </p>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="card">
+          <h3 class="text-lg text-cipher-gold mb-3">Temporada 1</h3>
+          <p class="text-cipher-text/70 text-sm mb-2">Original (ao contrário):</p>
+          <code class="text-cipher-orange font-mono text-xs block mb-4">"sdrawkcab siht yalp"</code>
+          <p class="text-cipher-text/70 text-sm mb-2">Invertido:</p>
+          <code class="text-cipher-green font-mono">"Three letters back"</code>
+          <p class="text-xs text-cipher-muted mt-2">Dica para a cifra de César!</p>
+        </div>
+
+        <div class="card">
+          <h3 class="text-lg text-cipher-gold mb-3">Temporada 2</h3>
+          <p class="text-cipher-text/70 text-sm mb-2">Original (ao contrário):</p>
+          <code class="text-cipher-orange font-mono text-xs block mb-4">"sdren uoy gnihctaw m'I"</code>
+          <p class="text-cipher-text/70 text-sm mb-2">Invertido:</p>
+          <code class="text-cipher-green font-mono">"I'm watching you nerds"</code>
+          <p class="text-xs text-cipher-muted mt-2">Bill Cipher está observando!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>

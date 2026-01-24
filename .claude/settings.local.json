@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir \"%LOCALAPPDATA%\\\\npm-cache\\\\_npx\")",
+      "Bash(npm config:*)",
+      "Bash(for d in ~/AppData/Local/npm-cache/_npx/*/)",
+      "Bash(do if [ -f \"$d/node_modules/.package-lock.json\" ])",
+      "Bash(then grep -l \"skills\" \"$d/node_modules/.package-lock.json\")",
+      "Bash(echo:*)",
+      "Bash(fi)",
+      "Bash(done)",
+      "Bash(bun --version:*)",
+      "Bash(npm install:*)",
+      "Bash(powershell -Command \"irm bun.sh/install.ps1 | iex\")",
+      "Bash(export PATH=\"$HOME/.bun/bin:$PATH\")",
+      "Bash(bunx create-video@latest)",
+      "Bash(~/.bun/bin/bunx create-video@latest:*)",
+      "Bash(npx create-video@latest bill-cipher-video --template blank)",
+      "Bash(~/.bun/bin/bun add:*)",
+      "Bash(~/.bunbinbun add:*)",
+      "Bash(~/.bun/bin/bun:*)",
+      "Bash(npx tsc:*)",
+      "WebSearch",
+      "Bash(npm run build:*)",
+      "Bash(npx astro build)",
+      "Bash(dir:*)",
+      "Bash(bun install:*)",
+      "Bash(bun run build)",
+      "Bash(curl:*)",
+      "Bash(for page in cifras episodios zodiac cipher-hunt journal-3 book-of-bill ferramentas en)",
+      "Bash(do echo -n \"$page: \")",
+      "Bash(bash ~/.claude/plugins/cache/claude-code-plugins/ralph-wiggum/1.0.0/scripts/setup-ralph-loop.sh \"\nTarefa: Corrigir todas as páginas quebradas do site Gravity Falls ARG Encyclopedia.\n\nContexto:\n- Projeto Astro em C:/Users/ludoc/remotion/gravity-falls-arg\n- O site usa base path /gravity-falls-arg para GitHub Pages\n- Algumas páginas podem ter links quebrados ou componentes React com erros\n\nPassos:\n1. Verificar se o dev server está rodando \\(bun run dev\\)\n2. Testar cada página no navegador ou via curl para identificar erros\n3. Verificar se os links de navegação usam o base path correto\n4. Verificar se os componentes React \\(CipherDecoder, BillWheel, AudioReverser\\) funcionam\n5. Corrigir quaisquer erros encontrados\n6. Rebuildar e testar novamente\n\nQuando todas as páginas funcionarem corretamente, output:\n<promise>COMPLETE</promise>\n\" --max-iterations 30 --completion-promise \"COMPLETE\")",
+      "Bash(taskkill:*)",
+      "Bash(bun run dev)"
+    ]
+  }
+}

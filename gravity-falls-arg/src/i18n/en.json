@@ -1,0 +1,197 @@
+{
+  "site": {
+    "title": "Gravity Falls ARG Encyclopedia",
+    "description": "The most complete encyclopedia about Gravity Falls ARGs, ciphers and secret messages",
+    "author": "Gravity Falls Community"
+  },
+  "nav": {
+    "home": "Home",
+    "ciphers": "Ciphers",
+    "episodes": "Episodes",
+    "zodiac": "Zodiac",
+    "cipherHunt": "Cipher Hunt",
+    "journal3": "Journal 3",
+    "bookOfBill": "Book of Bill",
+    "tools": "Tools"
+  },
+  "home": {
+    "hero": {
+      "title": "Gravity Falls",
+      "subtitle": "ARG Encyclopedia",
+      "tagline": "Uncover all the secrets of Gravity Falls",
+      "cta": "Start Exploring"
+    },
+    "intro": {
+      "title": "Welcome to the World of Mysteries",
+      "description": "Gravity Falls isn't just a cartoon. Every episode hides ciphers, secret messages and clues that form one of the greatest ARGs (Alternate Reality Games) in television history."
+    },
+    "features": {
+      "ciphers": {
+        "title": "Cipher Guide",
+        "description": "Learn to decode all ciphers used in the show: Caesar, Atbash, A1Z26, Vigenère and more."
+      },
+      "episodes": {
+        "title": "Episode Guide",
+        "description": "All 40 episodes with their cryptograms, whispers and hidden messages."
+      },
+      "zodiac": {
+        "title": "Bill Cipher Wheel",
+        "description": "Explore the meaning of each Zodiac symbol and its connection to the characters."
+      },
+      "hunt": {
+        "title": "Cipher Hunt 2016",
+        "description": "The complete story of the global treasure hunt that mobilized fans worldwide."
+      }
+    }
+  },
+  "ciphers": {
+    "title": "Cipher Guide",
+    "subtitle": "Learn to decode the secrets of Gravity Falls",
+    "decoder": {
+      "title": "Decoder",
+      "input": "Text to decode",
+      "output": "Result",
+      "encode": "Encode",
+      "decode": "Decode",
+      "copy": "Copy",
+      "copied": "Copied!",
+      "keyword": "Keyword (for Vigenère)"
+    },
+    "types": {
+      "caesar": {
+        "name": "Caesar Cipher",
+        "description": "Each letter is replaced by the letter 3 positions before in the alphabet.",
+        "episodes": "Season 1, Episodes 1-6",
+        "howto": "A→X, B→Y, C→Z, D→A..."
+      },
+      "atbash": {
+        "name": "Atbash Cipher",
+        "description": "The alphabet is reversed: A becomes Z, B becomes Y, etc.",
+        "episodes": "Season 1, Episodes 7-13",
+        "howto": "A↔Z, B↔Y, C↔X..."
+      },
+      "a1z26": {
+        "name": "A1Z26 Cipher",
+        "description": "Each letter is replaced by its number in the alphabet.",
+        "episodes": "Season 1, Episodes 14-19",
+        "howto": "A=1, B=2, C=3... Z=26"
+      },
+      "combined": {
+        "name": "Combined Cipher",
+        "description": "Combines A1Z26 + Caesar + Atbash in sequence.",
+        "episodes": "Season 1, Episode 20",
+        "howto": "First A1Z26, then Caesar, then Atbash"
+      },
+      "vigenere": {
+        "name": "Vigenère Cipher",
+        "description": "Uses a keyword hidden in the episode to encode.",
+        "episodes": "Season 2, all episodes",
+        "howto": "Each episode has a different keyword"
+      }
+    }
+  },
+  "episodes": {
+    "title": "Episode Guide",
+    "subtitle": "All secrets from every episode",
+    "season1": "Season 1",
+    "season2": "Season 2",
+    "cryptogram": "Credits Cryptogram",
+    "decoded": "Decoded",
+    "whisper": "Theme Whisper",
+    "keyword": "Vigenère Keyword",
+    "secrets": "Episode Secrets"
+  },
+  "zodiac": {
+    "title": "Bill Cipher Wheel",
+    "subtitle": "The 10 symbols of the prophecy",
+    "description": "The Bill Cipher Wheel first appears in the episode \"Dreamscaperers\". Each symbol represents a character who has a crucial role in defeating Bill.",
+    "symbols": {
+      "pinetree": {
+        "name": "Pine Tree",
+        "character": "Dipper Pines",
+        "meaning": "The symbol on Dipper's cap, representing his curiosity and determination."
+      },
+      "shootingstar": {
+        "name": "Shooting Star",
+        "character": "Mabel Pines",
+        "meaning": "Represents Mabel's bright and optimistic personality."
+      },
+      "questionmark": {
+        "name": "Question Mark",
+        "character": "Soos Ramirez",
+        "meaning": "The symbol on Soos's shirt, representing his curious nature."
+      },
+      "sixfingers": {
+        "name": "Six-Fingered Hand",
+        "character": "Stanford Pines",
+        "meaning": "The distinctive physical characteristic of the Journal Author."
+      },
+      "fez": {
+        "name": "Fez",
+        "character": "Stanley Pines",
+        "meaning": "Stan's iconic hat, symbol of his showman personality."
+      },
+      "glasses": {
+        "name": "Glasses",
+        "character": "Stanley Pines (young) / McGucket",
+        "meaning": "Represents knowledge and vision, associated with Stan and McGucket."
+      },
+      "icebag": {
+        "name": "Ice Bag",
+        "character": "Wendy Corduroy",
+        "meaning": "Represents Wendy's cool and relaxed nature."
+      },
+      "llama": {
+        "name": "Llama",
+        "character": "Pacifica Northwest",
+        "meaning": "Appears on Mabel's sweater that Pacifica wears in the final episode."
+      },
+      "pentagram": {
+        "name": "Pentagram",
+        "character": "Gideon Gleeful",
+        "meaning": "Represents Gideon's connection to magic and the supernatural."
+      },
+      "heart": {
+        "name": "Stitched Heart",
+        "character": "Robbie Valentino",
+        "meaning": "Represents Robbie's broken and stitched heart."
+      }
+    }
+  },
+  "cipherHunt": {
+    "title": "Cipher Hunt 2016",
+    "subtitle": "The greatest treasure hunt in ARG history",
+    "intro": "In July 2016, Alex Hirsch launched the Cipher Hunt - a global treasure hunt that led fans to locations in the USA, Japan and Russia to find the real Bill Cipher statue.",
+    "timeline": {
+      "title": "Timeline",
+      "start": "July 20, 2016 - Alex Hirsch posts the first clue",
+      "puzzle": "July 21 - Fans discover the 2000-piece puzzle",
+      "waddles": "July 22 - The 'lost pig' phone call (Waddles)",
+      "found": "August 2, 2016 - Statue found in Reedsport, Oregon"
+    }
+  },
+  "tools": {
+    "title": "Tools",
+    "subtitle": "Interactive decoders and utilities",
+    "universalDecoder": {
+      "title": "Universal Decoder",
+      "description": "Decode any message using Gravity Falls ciphers"
+    },
+    "audioReverser": {
+      "title": "Audio Reverser",
+      "description": "Reverse audio to hear the theme whispers"
+    }
+  },
+  "footer": {
+    "disclaimer": "This is a fan site. Gravity Falls belongs to Disney and Alex Hirsch.",
+    "contribute": "Contribute on GitHub",
+    "madeWith": "Made with"
+  },
+  "common": {
+    "learnMore": "Learn More",
+    "backToTop": "Back to Top",
+    "loading": "Loading...",
+    "error": "Error loading",
+    "language": "Language"
+  }
+}

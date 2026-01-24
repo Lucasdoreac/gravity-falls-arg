@@ -1,0 +1,197 @@
+{
+  "site": {
+    "title": "Gravity Falls ARG Encyclopedia",
+    "description": "A enciclopédia mais completa sobre os ARGs, cifras e mensagens secretas de Gravity Falls",
+    "author": "Comunidade Gravity Falls BR"
+  },
+  "nav": {
+    "home": "Início",
+    "ciphers": "Cifras",
+    "episodes": "Episódios",
+    "zodiac": "Zodíaco",
+    "cipherHunt": "Cipher Hunt",
+    "journal3": "Journal 3",
+    "bookOfBill": "Book of Bill",
+    "tools": "Ferramentas"
+  },
+  "home": {
+    "hero": {
+      "title": "Gravity Falls",
+      "subtitle": "ARG Encyclopedia",
+      "tagline": "Desvende todos os segredos de Gravity Falls",
+      "cta": "Começar a Explorar"
+    },
+    "intro": {
+      "title": "Bem-vindo ao Mundo dos Mistérios",
+      "description": "Gravity Falls não é apenas um desenho animado. Cada episódio esconde cifras, mensagens secretas e pistas que formam um dos maiores ARGs (Alternate Reality Games) da história da televisão."
+    },
+    "features": {
+      "ciphers": {
+        "title": "Guia de Cifras",
+        "description": "Aprenda a decodificar todas as cifras usadas no show: Caesar, Atbash, A1Z26, Vigenère e mais."
+      },
+      "episodes": {
+        "title": "Guia por Episódio",
+        "description": "Todos os 40 episódios com seus cryptogramas, sussurros e mensagens escondidas."
+      },
+      "zodiac": {
+        "title": "Roda do Bill Cipher",
+        "description": "Explore o significado de cada símbolo do Zodíaco e sua conexão com os personagens."
+      },
+      "hunt": {
+        "title": "Cipher Hunt 2016",
+        "description": "A história completa da caça ao tesouro global que mobilizou fãs do mundo inteiro."
+      }
+    }
+  },
+  "ciphers": {
+    "title": "Guia de Cifras",
+    "subtitle": "Aprenda a decodificar os segredos de Gravity Falls",
+    "decoder": {
+      "title": "Decodificador",
+      "input": "Texto para decodificar",
+      "output": "Resultado",
+      "encode": "Codificar",
+      "decode": "Decodificar",
+      "copy": "Copiar",
+      "copied": "Copiado!",
+      "keyword": "Palavra-chave (para Vigenère)"
+    },
+    "types": {
+      "caesar": {
+        "name": "Cifra de César",
+        "description": "Cada letra é substituída pela letra 3 posições antes no alfabeto.",
+        "episodes": "Temporada 1, Episódios 1-6",
+        "howto": "A→X, B→Y, C→Z, D→A..."
+      },
+      "atbash": {
+        "name": "Cifra Atbash",
+        "description": "O alfabeto é invertido: A vira Z, B vira Y, etc.",
+        "episodes": "Temporada 1, Episódios 7-13",
+        "howto": "A↔Z, B↔Y, C↔X..."
+      },
+      "a1z26": {
+        "name": "Cifra A1Z26",
+        "description": "Cada letra é substituída por seu número no alfabeto.",
+        "episodes": "Temporada 1, Episódios 14-19",
+        "howto": "A=1, B=2, C=3... Z=26"
+      },
+      "combined": {
+        "name": "Cifra Combinada",
+        "description": "Combina A1Z26 + Caesar + Atbash em sequência.",
+        "episodes": "Temporada 1, Episódio 20",
+        "howto": "Primeiro A1Z26, depois Caesar, depois Atbash"
+      },
+      "vigenere": {
+        "name": "Cifra de Vigenère",
+        "description": "Usa uma palavra-chave escondida no episódio para codificar.",
+        "episodes": "Temporada 2, todos os episódios",
+        "howto": "Cada episódio tem uma palavra-chave diferente"
+      }
+    }
+  },
+  "episodes": {
+    "title": "Guia por Episódio",
+    "subtitle": "Todos os segredos de cada episódio",
+    "season1": "Temporada 1",
+    "season2": "Temporada 2",
+    "cryptogram": "Cryptograma dos Créditos",
+    "decoded": "Decodificado",
+    "whisper": "Sussurro do Tema",
+    "keyword": "Palavra-chave Vigenère",
+    "secrets": "Segredos do Episódio"
+  },
+  "zodiac": {
+    "title": "Roda do Bill Cipher",
+    "subtitle": "Os 10 símbolos da profecia",
+    "description": "A Roda do Bill Cipher aparece pela primeira vez no episódio \"Dreamscaperers\". Cada símbolo representa um personagem que tem papel crucial na derrota de Bill.",
+    "symbols": {
+      "pinetree": {
+        "name": "Pinheiro",
+        "character": "Dipper Pines",
+        "meaning": "O símbolo no boné de Dipper, representando sua curiosidade e determinação."
+      },
+      "shootingstar": {
+        "name": "Estrela Cadente",
+        "character": "Mabel Pines",
+        "meaning": "Representa a personalidade brilhante e otimista de Mabel."
+      },
+      "questionmark": {
+        "name": "Interrogação",
+        "character": "Soos Ramirez",
+        "meaning": "O símbolo na camiseta de Soos, representando sua natureza curiosa."
+      },
+      "sixfingers": {
+        "name": "Mão de Seis Dedos",
+        "character": "Stanford Pines",
+        "meaning": "A característica física distintiva do Autor dos Diários."
+      },
+      "fez": {
+        "name": "Fez",
+        "character": "Stanley Pines",
+        "meaning": "O chapéu icônico de Stan, símbolo de sua personalidade de showman."
+      },
+      "glasses": {
+        "name": "Óculos",
+        "character": "Stanley Pines (jovem) / McGucket",
+        "meaning": "Representa conhecimento e visão, associado a Stan e McGucket."
+      },
+      "icebag": {
+        "name": "Bolsa de Gelo",
+        "character": "Wendy Corduroy",
+        "meaning": "Representa a natureza cool e relaxada de Wendy."
+      },
+      "llama": {
+        "name": "Lhama",
+        "character": "Pacifica Northwest",
+        "meaning": "Aparece no suéter de Mabel que Pacifica usa no episódio final."
+      },
+      "pentagram": {
+        "name": "Pentagrama",
+        "character": "Gideon Gleeful",
+        "meaning": "Representa a conexão de Gideon com magia e o sobrenatural."
+      },
+      "heart": {
+        "name": "Coração Costurado",
+        "character": "Robbie Valentino",
+        "meaning": "Representa o coração partido e costurado de Robbie."
+      }
+    }
+  },
+  "cipherHunt": {
+    "title": "Cipher Hunt 2016",
+    "subtitle": "A maior caça ao tesouro da história dos ARGs",
+    "intro": "Em Julho de 2016, Alex Hirsch lançou a Cipher Hunt - uma caça ao tesouro global que levou fãs a localizações nos EUA, Japão e Rússia para encontrar a estátua real do Bill Cipher.",
+    "timeline": {
+      "title": "Linha do Tempo",
+      "start": "20 de Julho, 2016 - Alex Hirsch posta a primeira pista",
+      "puzzle": "21 de Julho - Fãs descobrem o quebra-cabeça de 2000 peças",
+      "waddles": "22 de Julho - A ligação do 'porco perdido' (Waddles)",
+      "found": "2 de Agosto, 2016 - Estátua encontrada em Reedsport, Oregon"
+    }
+  },
+  "tools": {
+    "title": "Ferramentas",
+    "subtitle": "Decodificadores e utilitários interativos",
+    "universalDecoder": {
+      "title": "Decodificador Universal",
+      "description": "Decodifique qualquer mensagem usando as cifras de Gravity Falls"
+    },
+    "audioReverser": {
+      "title": "Inversor de Áudio",
+      "description": "Inverta áudios para ouvir os sussurros do tema"
+    }
+  },
+  "footer": {
+    "disclaimer": "Este é um site de fãs. Gravity Falls pertence à Disney e Alex Hirsch.",
+    "contribute": "Contribua no GitHub",
+    "madeWith": "Feito com"
+  },
+  "common": {
+    "learnMore": "Saiba Mais",
+    "backToTop": "Voltar ao Topo",
+    "loading": "Carregando...",
+    "error": "Erro ao carregar",
+    "language": "Idioma"
+  }
+}

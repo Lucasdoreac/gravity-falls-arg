@@ -1,0 +1,141 @@
+---
+import { getTranslation, type Locale, locales, getLocalizedPath, basePath } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getTranslation(locale);
+const fullPath = Astro.url.pathname;
+// Remove base path and locale prefix to get the clean path
+const cleanBase = basePath.endsWith('/') ? basePath.slice(0, -1) : basePath;
+const pathWithoutBase = fullPath.replace(cleanBase, '');
+const currentPath = pathWithoutBase.replace(/^\/(en|pt-br)/, '') || '/';
+
+const navItems = [
+  { href: '/', label: t.nav.home },
+  { href: '/cifras', label: t.nav.ciphers },
+  { href: '/episodios', label: t.nav.episodes },
+  { href: '/zodiac', label: t.nav.zodiac },
+  { href: '/cipher-hunt', label: t.nav.cipherHunt },
+  { href: '/journal-3', label: t.nav.journal3 },
+  { href: '/book-of-bill', label: t.nav.bookOfBill },
+  { href: '/ferramentas', label: t.nav.tools },
+];
+---
+
+<header class="sticky top-0 z-40 bg-cipher-black/90 backdrop-blur-md border-b border-cipher-gold/20">
+  <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <!-- Logo -->
+      <a href={getLocalizedPath('/', locale)} class="flex items-center gap-3 group">
+        <div class="relative w-10 h-10">
+          <!-- Bill Cipher Triangle Logo -->
+          <svg viewBox="0 0 100 100" class="w-full h-full fill-cipher-gold group-hover:animate-float">
+            <polygon points="50,5 95,90 5,90" stroke="currentColor" stroke-width="2" fill="currentColor" />
+            <circle cx="50" cy="50" r="12" fill="#0a0a0a" />
+            <ellipse cx="50" cy="50" rx="6" ry="10" fill="currentColor" class="animate-blink" />
+          </svg>
+        </div>
+        <span class="font-display text-xl text-cipher-gold hidden sm:block">
+          GF ARG
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <div class="hidden lg:flex items-center gap-1">
+        {navItems.map((item) => (
+          <a
+            href={getLocalizedPath(item.href, locale)}
+            class:list={[
+              'px-3 py-2 text-sm font-medium rounded transition-all duration-300',
+              'hover:text-cipher-gold hover:bg-cipher-gold/10',
+              currentPath === item.href ||
+              (item.href !== '/' && currentPath.startsWith(item.href))
+                ? 'text-cipher-gold bg-cipher-gold/10'
+                : 'text-cipher-text'
+            ]}
+          >
+            {item.label}
+          </a>
+        ))}
+      </div>
+
+      <!-- Language Switcher & Mobile Menu Button -->
+      <div class="flex items-center gap-4">
+        <!-- Language Switcher -->
+        <div class="flex items-center gap-1 border border-cipher-gold/30 rounded px-2 py-1">
+          {locales.map((loc) => (
+            <a
+              href={getLocalizedPath(currentPath, loc)}
+              class:list={[
+                'px-2 py-1 text-xs font-mono uppercase rounded transition-colors',
+                locale === loc
+                  ? 'bg-cipher-gold text-cipher-black'
+                  : 'text-cipher-muted hover:text-cipher-gold'
+              ]}
+            >
+              {loc === 'pt-br' ? 'PT' : 'EN'}
+            </a>
+          ))}
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobile-menu-button"
+          class="lg:hidden p-2 text-cipher-gold hover:bg-cipher-gold/10 rounded transition-colors"
+          aria-label="Toggle menu"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              id="menu-icon"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div id="mobile-menu" class="lg:hidden hidden">
+      <div class="px-2 pt-2 pb-3 space-y-1 border-t border-cipher-gold/20">
+        {navItems.map((item) => (
+          <a
+            href={getLocalizedPath(item.href, locale)}
+            class:list={[
+              'block px-3 py-2 text-base font-medium rounded transition-all duration-300',
+              'hover:text-cipher-gold hover:bg-cipher-gold/10',
+              currentPath === item.href
+                ? 'text-cipher-gold bg-cipher-gold/10'
+                : 'text-cipher-text'
+            ]}
+          >
+            {item.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const mobileMenuButton = document.getElementById('mobile-menu-button');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const menuIcon = document.getElementById('menu-icon');
+
+  mobileMenuButton?.addEventListener('click', () => {
+    const isOpen = mobileMenu?.classList.toggle('hidden');
+    if (menuIcon) {
+      menuIcon.setAttribute(
+        'd',
+        isOpen
+          ? 'M4 6h16M4 12h16M4 18h16'
+          : 'M6 18L18 6M6 6l12 12'
+      );
+    }
+  });
+</script>

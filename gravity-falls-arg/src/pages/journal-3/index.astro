@@ -1,0 +1,275 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import { getTranslation } from '../../i18n';
+
+const locale = 'pt-br';
+const t = getTranslation(locale);
+
+const journalSecrets = [
+  {
+    page: 'Capa',
+    secret: 'A mão na capa tem 6 dedos, característica distintiva de Stanford Pines',
+    blacklight: false,
+  },
+  {
+    page: 'Introdução',
+    secret: 'Mensagem em tinta invisível: "TRUST NO ONE" (Não confie em ninguém)',
+    blacklight: true,
+  },
+  {
+    page: 'Bill Cipher',
+    secret: 'Ao redor do desenho de Bill: "DO NOT SUMMON AT ALL COSTS"',
+    blacklight: true,
+  },
+  {
+    page: 'Portal',
+    secret: 'Equações que parecem incorretas são na verdade cifras',
+    blacklight: true,
+  },
+  {
+    page: 'Gnomes',
+    secret: 'Nota de Dipper sobre o falso Jeff: "STILL A JERK"',
+    blacklight: true,
+  },
+  {
+    page: 'Gremloblin',
+    secret: 'Seu pior medo é mostrado nas páginas de luz negra',
+    blacklight: true,
+  },
+  {
+    page: 'Sociedade do Olho Cego',
+    secret: 'Símbolo repetido ao longo das margens',
+    blacklight: true,
+  },
+  {
+    page: 'Final',
+    secret: 'Mensagem de despedida de Ford para Dipper',
+    blacklight: true,
+  },
+];
+
+const editions = [
+  {
+    name: 'Edição Standard',
+    year: '2016',
+    features: [
+      'Capa dura com mão de 6 dedos em relevo',
+      'Páginas envelhecidas artificialmente',
+      'Anotações de Dipper e Mabel',
+      'Ilustrações completas de todas as criaturas',
+    ],
+    blacklight: false,
+  },
+  {
+    name: 'Special Edition',
+    year: '2017',
+    features: [
+      'Tudo da edição Standard',
+      'Tinta invisível em múltiplas páginas',
+      'Mensagens secretas reveladas com luz negra',
+      'Carta de Ford para Dipper',
+      'Páginas extras com conteúdo exclusivo',
+    ],
+    blacklight: true,
+  },
+];
+---
+
+<MainLayout title="Journal 3" locale={locale}>
+  <!-- Header -->
+  <section class="py-16 px-4 text-center">
+    <h1 class="font-display text-4xl md:text-5xl lg:text-6xl text-cipher-gold mb-4">
+      Journal 3
+    </h1>
+    <p class="text-lg text-cipher-text/70 max-w-2xl mx-auto">
+      O diário de Stanford Pines, repleto de segredos sobre Gravity Falls
+    </p>
+  </section>
+
+  <!-- Book Visual -->
+  <section class="py-12 px-4">
+    <div class="max-w-4xl mx-auto">
+      <div class="card bg-amber-900/20 border-amber-700/30">
+        <div class="flex flex-col md:flex-row items-center gap-8">
+          <!-- Book Cover Visual -->
+          <div class="flex-shrink-0">
+            <div class="w-48 h-64 bg-gradient-to-br from-amber-800 to-amber-950 rounded-lg shadow-xl flex items-center justify-center relative">
+              <div class="absolute inset-2 border-2 border-amber-600/30 rounded"></div>
+              <div class="text-center">
+                <span class="text-6xl">🖐️</span>
+                <p class="font-display text-3xl text-amber-300 mt-2">3</p>
+              </div>
+              <!-- Page edges -->
+              <div class="absolute right-0 top-4 bottom-4 w-2 bg-gradient-to-r from-amber-100 to-amber-200 rounded-r opacity-50"></div>
+            </div>
+          </div>
+
+          <!-- Book Info -->
+          <div class="flex-1">
+            <h2 class="font-display text-2xl text-cipher-gold mb-4">Sobre o Journal</h2>
+            <p class="text-cipher-text/80 mb-4">
+              O Journal 3 é o terceiro de três diários escritos por Stanford Pines durante
+              sua pesquisa em Gravity Falls. Contém informações sobre criaturas sobrenaturais,
+              anomalias e os segredos do portal dimensional.
+            </p>
+            <p class="text-cipher-text/70 text-sm">
+              O livro físico foi lançado em 2016 pela Disney Press, com uma edição especial
+              contendo páginas com tinta invisível reveladas apenas com luz negra.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Editions -->
+  <section class="py-12 px-4 bg-cipher-dark/30">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="font-display text-2xl text-cipher-gold mb-8 text-center">
+        Edições Disponíveis
+      </h2>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        {editions.map((edition) => (
+          <div class="card">
+            <div class="flex items-center gap-3 mb-4">
+              <span class={`text-2xl ${edition.blacklight ? '🔦' : '📖'}`}></span>
+              <div>
+                <h3 class="font-display text-xl text-cipher-gold">{edition.name}</h3>
+                <p class="text-cipher-muted text-sm">{edition.year}</p>
+              </div>
+            </div>
+            <ul class="space-y-2">
+              {edition.features.map((feature) => (
+                <li class="flex items-start gap-2 text-sm text-cipher-text/80">
+                  <span class="text-cipher-gold">✦</span>
+                  <span>{feature}</span>
+                </li>
+              ))}
+            </ul>
+            {edition.blacklight && (
+              <div class="mt-4 p-3 bg-purple-500/10 border border-purple-500/30 rounded">
+                <p class="text-purple-400 text-sm flex items-center gap-2">
+                  <span>🔮</span>
+                  Requer luz negra para revelar todos os segredos
+                </p>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Secrets -->
+  <section class="py-12 px-4">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="font-display text-2xl text-cipher-gold mb-8 text-center">
+        Segredos Escondidos
+      </h2>
+
+      <div class="card overflow-hidden">
+        <table class="w-full">
+          <thead>
+            <tr class="border-b border-cipher-gold/20">
+              <th class="text-left py-3 px-4 text-cipher-gold font-medium">Página</th>
+              <th class="text-left py-3 px-4 text-cipher-gold font-medium">Segredo</th>
+              <th class="text-center py-3 px-4 text-cipher-gold font-medium">Luz Negra</th>
+            </tr>
+          </thead>
+          <tbody>
+            {journalSecrets.map((secret, index) => (
+              <tr class={`border-b border-cipher-gold/10 ${index % 2 === 0 ? 'bg-cipher-black/20' : ''}`}>
+                <td class="py-3 px-4 text-cipher-text/80 font-medium">{secret.page}</td>
+                <td class="py-3 px-4 text-cipher-text/70 text-sm">{secret.secret}</td>
+                <td class="py-3 px-4 text-center">
+                  {secret.blacklight ? (
+                    <span class="text-purple-400">🔦</span>
+                  ) : (
+                    <span class="text-cipher-muted">—</span>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Connection to Show -->
+  <section class="py-12 px-4 bg-cipher-dark/30">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="font-display text-2xl text-cipher-gold mb-6 text-center">
+        Conexão com o Show
+      </h2>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="card">
+          <h3 class="text-lg text-cipher-gold mb-3">Linha do Tempo</h3>
+          <ul class="space-y-2 text-sm text-cipher-text/70">
+            <li>• <span class="text-cipher-green">1982:</span> Ford começa a escrever os diários</li>
+            <li>• <span class="text-cipher-green">2012:</span> Dipper encontra o Journal 3</li>
+            <li>• <span class="text-cipher-green">2012:</span> Eventos de Gravity Falls</li>
+            <li>• <span class="text-cipher-green">2016:</span> Livro físico lançado</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 class="text-lg text-cipher-gold mb-3">Autores</h3>
+          <ul class="space-y-2 text-sm text-cipher-text/70">
+            <li>• <span class="text-cipher-orange">Stanford Pines:</span> Autor original</li>
+            <li>• <span class="text-cipher-orange">Dipper Pines:</span> Anotações adicionais</li>
+            <li>• <span class="text-cipher-orange">Mabel Pines:</span> Stickers e desenhos</li>
+            <li>• <span class="text-cipher-orange">Alex Hirsch:</span> Autor real do livro</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tips for Reading -->
+  <section class="py-12 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="font-display text-2xl text-cipher-gold mb-6">
+        Dicas de Leitura
+      </h2>
+
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="card">
+          <div class="text-3xl mb-3">🔦</div>
+          <h3 class="text-cipher-gold font-medium mb-2">Use Luz Negra</h3>
+          <p class="text-cipher-text/70 text-sm">
+            A Special Edition tem dezenas de páginas com conteúdo invisível.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="text-3xl mb-3">🔍</div>
+          <h3 class="text-cipher-gold font-medium mb-2">Leia as Margens</h3>
+          <p class="text-cipher-text/70 text-sm">
+            Muitas cifras e mensagens estão escondidas nas bordas das páginas.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="text-3xl mb-3">📝</div>
+          <h3 class="text-cipher-gold font-medium mb-2">Compare com o Show</h3>
+          <p class="text-cipher-text/70 text-sm">
+            O livro expande histórias que só foram mencionadas nos episódios.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hidden Cipher -->
+  <section class="py-8 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <p class="text-cipher-muted text-xs font-mono">
+        <!-- A1Z26: TRUST NO ONE -->
+        20-18-21-19-20 14-15 15-14-5
+      </p>
+    </div>
+  </section>
+</MainLayout>

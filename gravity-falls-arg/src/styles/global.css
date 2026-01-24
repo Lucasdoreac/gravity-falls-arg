@@ -1,0 +1,256 @@
+@import url('https://fonts.googleapis.com/css2?family=Creepster&family=JetBrains+Mono:wght@400;500;600;700&family=Mystery+Quest&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-cipher-black: #0a0a0a;
+    --color-cipher-dark: #1a1a2e;
+    --color-cipher-gold: #FFD700;
+    --color-cipher-orange: #FF6B35;
+    --color-cipher-green: #00ff88;
+    --color-cipher-text: #e0e0e0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cipher-black text-cipher-text font-mono;
+    background-image:
+      radial-gradient(ellipse at top, rgba(26, 26, 46, 0.8) 0%, transparent 50%),
+      radial-gradient(ellipse at bottom, rgba(26, 26, 46, 0.4) 0%, transparent 50%);
+    min-height: 100vh;
+  }
+
+  ::selection {
+    @apply bg-cipher-gold text-cipher-black;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-cipher-dark;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-cipher-gold/50 rounded;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-cipher-gold/80;
+  }
+}
+
+@layer components {
+  /* Glitch Text Effect */
+  .glitch-text {
+    position: relative;
+  }
+
+  .glitch-text::before,
+  .glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .glitch-text::before {
+    left: 2px;
+    text-shadow: -2px 0 #ff0000;
+    clip: rect(24px, 550px, 90px, 0);
+    animation: glitch-anim 3s infinite linear alternate-reverse;
+  }
+
+  .glitch-text::after {
+    left: -2px;
+    text-shadow: -2px 0 #00ff00;
+    clip: rect(85px, 550px, 140px, 0);
+    animation: glitch-anim 2s infinite linear alternate-reverse;
+  }
+
+  @keyframes glitch-anim {
+    0% { clip: rect(31px, 9999px, 94px, 0); }
+    5% { clip: rect(70px, 9999px, 71px, 0); }
+    10% { clip: rect(29px, 9999px, 24px, 0); }
+    15% { clip: rect(46px, 9999px, 65px, 0); }
+    20% { clip: rect(15px, 9999px, 88px, 0); }
+    25% { clip: rect(10px, 9999px, 36px, 0); }
+    30% { clip: rect(51px, 9999px, 30px, 0); }
+    35% { clip: rect(53px, 9999px, 42px, 0); }
+    40% { clip: rect(76px, 9999px, 14px, 0); }
+    45% { clip: rect(22px, 9999px, 97px, 0); }
+    50% { clip: rect(67px, 9999px, 10px, 0); }
+    55% { clip: rect(3px, 9999px, 67px, 0); }
+    60% { clip: rect(83px, 9999px, 45px, 0); }
+    65% { clip: rect(16px, 9999px, 91px, 0); }
+    70% { clip: rect(49px, 9999px, 35px, 0); }
+    75% { clip: rect(61px, 9999px, 77px, 0); }
+    80% { clip: rect(5px, 9999px, 53px, 0); }
+    85% { clip: rect(89px, 9999px, 29px, 0); }
+    90% { clip: rect(40px, 9999px, 8px, 0); }
+    95% { clip: rect(17px, 9999px, 63px, 0); }
+    100% { clip: rect(58px, 9999px, 48px, 0); }
+  }
+
+  /* Scanlines Overlay */
+  .scanlines::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.1) 2px,
+      rgba(0, 0, 0, 0.1) 4px
+    );
+    z-index: 9999;
+    opacity: 0.3;
+  }
+
+  /* Gold Glow Effect */
+  .gold-glow {
+    @apply text-cipher-gold;
+    text-shadow:
+      0 0 5px rgba(255, 215, 0, 0.5),
+      0 0 10px rgba(255, 215, 0, 0.3),
+      0 0 15px rgba(255, 215, 0, 0.2);
+  }
+
+  .gold-glow-hover {
+    @apply transition-all duration-300;
+  }
+
+  .gold-glow-hover:hover {
+    text-shadow:
+      0 0 10px rgba(255, 215, 0, 0.8),
+      0 0 20px rgba(255, 215, 0, 0.6),
+      0 0 30px rgba(255, 215, 0, 0.4);
+  }
+
+  /* Card Styles */
+  .card {
+    @apply bg-cipher-dark/50 border border-cipher-gold/20 rounded-lg p-6;
+    @apply transition-all duration-300;
+    @apply hover:border-cipher-gold/50 hover:shadow-lg;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.05);
+  }
+
+  .card:hover {
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.1);
+  }
+
+  /* Button Styles */
+  .btn-primary {
+    @apply bg-cipher-gold text-cipher-black font-bold py-3 px-6 rounded;
+    @apply transition-all duration-300;
+    @apply hover:bg-cipher-orange hover:shadow-lg;
+    @apply active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply border-2 border-cipher-gold text-cipher-gold py-3 px-6 rounded;
+    @apply transition-all duration-300;
+    @apply hover:bg-cipher-gold hover:text-cipher-black;
+  }
+
+  /* Input Styles */
+  .input-cipher {
+    @apply bg-cipher-dark border border-cipher-gold/30 rounded px-4 py-3;
+    @apply text-cipher-text placeholder-cipher-muted;
+    @apply focus:outline-none focus:border-cipher-gold focus:ring-1 focus:ring-cipher-gold/50;
+    @apply transition-all duration-300;
+  }
+
+  /* Mystery Font Heading */
+  .mystery-heading {
+    @apply font-display text-cipher-gold tracking-wide;
+  }
+
+  /* Triangle Decoration */
+  .triangle-border {
+    position: relative;
+  }
+
+  .triangle-border::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -30px;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-bottom: 26px solid var(--color-cipher-gold);
+    opacity: 0.3;
+  }
+}
+
+@layer utilities {
+  /* Text Gradient */
+  .text-gradient {
+    @apply bg-gradient-to-r from-cipher-gold via-cipher-orange to-cipher-gold;
+    @apply bg-clip-text text-transparent;
+    background-size: 200% auto;
+    animation: gradient-shift 3s linear infinite;
+  }
+
+  @keyframes gradient-shift {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+  }
+
+  /* Fade In Animation */
+  .fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Bill Cipher Triangle */
+  .bill-triangle {
+    width: 0;
+    height: 0;
+    border-left: 100px solid transparent;
+    border-right: 100px solid transparent;
+    border-bottom: 173px solid var(--color-cipher-gold);
+    position: relative;
+  }
+
+  .bill-triangle::after {
+    content: '';
+    position: absolute;
+    top: 60px;
+    left: -25px;
+    width: 50px;
+    height: 50px;
+    background: var(--color-cipher-black);
+    border-radius: 50%;
+    border: 3px solid var(--color-cipher-black);
+  }
+}

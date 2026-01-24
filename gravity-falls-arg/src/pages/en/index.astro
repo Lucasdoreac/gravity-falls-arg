@@ -1,0 +1,152 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import BillCipherHero from '../../components/BillCipherHero.astro';
+import { getTranslation, getLocalizedPath } from '../../i18n';
+
+const locale = 'en';
+const t = getTranslation(locale);
+const path = (p: string) => getLocalizedPath(p, locale);
+---
+
+<MainLayout locale={locale}>
+  <!-- Hero Section -->
+  <section class="relative min-h-[80vh] flex flex-col items-center justify-center">
+    <BillCipherHero />
+
+    <!-- Hero Text Overlay -->
+    <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-4 pointer-events-none">
+      <h1 class="font-display text-5xl md:text-7xl lg:text-8xl text-cipher-gold gold-glow mb-4">
+        {t.home.hero.title}
+      </h1>
+      <h2 class="font-mystery text-2xl md:text-3xl lg:text-4xl text-cipher-orange mb-6">
+        {t.home.hero.subtitle}
+      </h2>
+      <p class="text-lg md:text-xl text-cipher-text/80 max-w-xl mb-8">
+        {t.home.hero.tagline}
+      </p>
+      <a href={path('/cifras')} class="btn-primary pointer-events-auto inline-flex items-center gap-2 text-lg">
+        {t.home.hero.cta}
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- Introduction Section -->
+  <section class="py-20 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="font-display text-3xl md:text-4xl text-cipher-gold mb-6">
+        {t.home.intro.title}
+      </h2>
+      <p class="text-lg text-cipher-text/80 leading-relaxed">
+        {t.home.intro.description}
+      </p>
+    </div>
+  </section>
+
+  <!-- Features Grid -->
+  <section class="py-20 px-4 bg-cipher-dark/30">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Cipher Guide Card -->
+        <a href={path('/cifras')} class="card group cursor-pointer">
+          <div class="flex items-start gap-4">
+            <div class="p-3 bg-cipher-gold/10 rounded-lg group-hover:bg-cipher-gold/20 transition-colors">
+              <svg class="w-8 h-8 text-cipher-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+            </div>
+            <div class="flex-1">
+              <h3 class="font-display text-xl text-cipher-gold mb-2 group-hover:text-cipher-orange transition-colors">
+                {t.home.features.ciphers.title}
+              </h3>
+              <p class="text-cipher-text/70">
+                {t.home.features.ciphers.description}
+              </p>
+            </div>
+          </div>
+        </a>
+
+        <!-- Episode Guide Card -->
+        <a href={path('/episodios')} class="card group cursor-pointer">
+          <div class="flex items-start gap-4">
+            <div class="p-3 bg-cipher-gold/10 rounded-lg group-hover:bg-cipher-gold/20 transition-colors">
+              <svg class="w-8 h-8 text-cipher-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z" />
+              </svg>
+            </div>
+            <div class="flex-1">
+              <h3 class="font-display text-xl text-cipher-gold mb-2 group-hover:text-cipher-orange transition-colors">
+                {t.home.features.episodes.title}
+              </h3>
+              <p class="text-cipher-text/70">
+                {t.home.features.episodes.description}
+              </p>
+            </div>
+          </div>
+        </a>
+
+        <!-- Zodiac Card -->
+        <a href={path('/zodiac')} class="card group cursor-pointer">
+          <div class="flex items-start gap-4">
+            <div class="p-3 bg-cipher-gold/10 rounded-lg group-hover:bg-cipher-gold/20 transition-colors">
+              <svg class="w-8 h-8 text-cipher-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <polygon points="12,2 15,9 22,9 17,14 19,21 12,17 5,21 7,14 2,9 9,9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="flex-1">
+              <h3 class="font-display text-xl text-cipher-gold mb-2 group-hover:text-cipher-orange transition-colors">
+                {t.home.features.zodiac.title}
+              </h3>
+              <p class="text-cipher-text/70">
+                {t.home.features.zodiac.description}
+              </p>
+            </div>
+          </div>
+        </a>
+
+        <!-- Cipher Hunt Card -->
+        <a href={path('/cipher-hunt')} class="card group cursor-pointer">
+          <div class="flex items-start gap-4">
+            <div class="p-3 bg-cipher-gold/10 rounded-lg group-hover:bg-cipher-gold/20 transition-colors">
+              <svg class="w-8 h-8 text-cipher-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <div class="flex-1">
+              <h3 class="font-display text-xl text-cipher-gold mb-2 group-hover:text-cipher-orange transition-colors">
+                {t.home.features.hunt.title}
+              </h3>
+              <p class="text-cipher-text/70">
+                {t.home.features.hunt.description}
+              </p>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="py-20 px-4 bg-gradient-to-b from-transparent via-cipher-dark/50 to-cipher-dark/80">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="font-display text-3xl md:text-4xl text-cipher-gold mb-6">
+        Ready to Uncover the Mysteries?
+      </h2>
+      <p class="text-lg text-cipher-text/70 mb-8 max-w-2xl mx-auto">
+        Explore all the ciphers, hidden messages and secrets that make Gravity Falls
+        one of the most intriguing series of all time.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href={path('/cifras')} class="btn-primary">
+          Start with the Cipher Guide
+        </a>
+        <a href={path('/episodios')} class="btn-secondary">
+          View All Episodes
+        </a>
+      </div>
+    </div>
+  </section>
+</MainLayout>

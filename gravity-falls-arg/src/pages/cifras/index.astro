@@ -1,0 +1,237 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import CipherDecoder from '../../components/CipherDecoder';
+import { getTranslation } from '../../i18n';
+
+const locale = 'pt-br';
+const t = getTranslation(locale);
+
+const cipherTypes = [
+  {
+    id: 'caesar',
+    name: 'Cifra de César',
+    episodes: 'Temporada 1, Episódios 1-6',
+    description: 'A primeira cifra usada em Gravity Falls. Cada letra é substituída pela letra 3 posições antes no alfabeto.',
+    howto: 'A→X, B→Y, C→Z, D→A, E→B...',
+    example: {
+      encoded: 'ZHOFRPH WR JUDYLWB IDOOV',
+      decoded: 'WELCOME TO GRAVITY FALLS',
+    },
+    table: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ → XYZABCDEFGHIJKLMNOPQRSTUVW',
+  },
+  {
+    id: 'atbash',
+    name: 'Cifra Atbash',
+    episodes: 'Temporada 1, Episódios 7-13',
+    description: 'Uma cifra hebraica antiga onde o alfabeto é simplesmente invertido.',
+    howto: 'A↔Z, B↔Y, C↔X, D↔W...',
+    example: {
+      encoded: 'NVVG NV ZG GSV HGZGFV',
+      decoded: 'MEET ME AT THE STATUE',
+    },
+    table: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ → ZYXWVUTSRQPONMLKJIHGFEDCBA',
+  },
+  {
+    id: 'a1z26',
+    name: 'Cifra A1Z26',
+    episodes: 'Temporada 1, Episódios 14-19',
+    description: 'Cada letra é substituída por seu número correspondente no alfabeto.',
+    howto: 'A=1, B=2, C=3... Z=26',
+    example: {
+      encoded: '20-8-5 5-14-4 9-19 14-5-1-18',
+      decoded: 'THE END IS NEAR',
+    },
+    table: 'A=1, B=2, C=3, D=4, E=5... Y=25, Z=26',
+  },
+  {
+    id: 'combined',
+    name: 'Cifra Combinada',
+    episodes: 'Temporada 1, Episódio 20 (Gideon Rises)',
+    description: 'Combina as três cifras em sequência: primeiro A1Z26, depois César, e finalmente Atbash.',
+    howto: 'Texto → A1Z26 → Caesar → Atbash',
+    example: {
+      encoded: 'Código complexo do episódio final',
+      decoded: 'Mensagem reveladora',
+    },
+    table: 'Aplique cada cifra em ordem',
+  },
+  {
+    id: 'vigenere',
+    name: 'Cifra de Vigenère',
+    episodes: 'Temporada 2, todos os episódios',
+    description: 'Uma cifra polialfabética que usa uma palavra-chave escondida em cada episódio para codificar.',
+    howto: 'Use a tabela de Vigenère com a palavra-chave do episódio',
+    example: {
+      encoded: 'GLCOPRP GOOGWMB KS HUW FPFC',
+      decoded: 'WELCOME WEIRDOS TO THE FEST',
+      keyword: 'SHIFTER',
+    },
+    table: 'Cada episódio tem uma palavra-chave diferente escondida na animação',
+  },
+];
+
+const vigenereKeywords = [
+  { episode: 'S2E01 - Scary-oke', keyword: 'WIDTHSIXFINGERSHAND' },
+  { episode: 'S2E02 - Into the Bunker', keyword: 'MABELEVISION' },
+  { episode: 'S2E03 - The Golf War', keyword: 'PERCEPSHUN' },
+  { episode: 'S2E04 - Sock Opera', keyword: 'SCHEDULES' },
+  { episode: 'S2E05 - Soos and the Real Girl', keyword: 'BEWARB' },
+  { episode: 'S2E06 - Little Gift Shop of Horrors', keyword: 'NONCANON' },
+  { episode: 'S2E07 - Society of the Blind Eye', keyword: 'ERASE' },
+  { episode: 'S2E08 - Blendin\'s Game', keyword: 'CAPACITOR' },
+  { episode: 'S2E09 - The Love God', keyword: 'GOATANDAPIG' },
+  { episode: 'S2E10 - Northwest Mansion Mystery', keyword: 'CURSED' },
+  { episode: 'S2E11 - Not What He Seems', keyword: 'STANFORD' },
+  { episode: 'S2E12 - A Tale of Two Stans', keyword: 'SIXER' },
+  { episode: 'S2E13 - Dungeons, Dungeons, and More Dungeons', keyword: 'WHATEVS' },
+  { episode: 'S2E14 - The Stanchurian Candidate', keyword: 'VISLUMBRAR' },
+  { episode: 'S2E15 - The Last Mabelcorn', keyword: 'SCHMENDRICK' },
+  { episode: 'S2E16 - Roadside Attraction', keyword: 'PINES' },
+  { episode: 'S2E17 - Dipper and Mabel vs. the Future', keyword: 'BLUEBOOK' },
+  { episode: 'S2E18 - Weirdmageddon Part 1', keyword: 'CIPHERART' },
+  { episode: 'S2E19 - Weirdmageddon Part 2', keyword: 'FINALEXAM' },
+  { episode: 'S2E20 - Weirdmageddon Part 3', keyword: 'AXOLOTL' },
+];
+---
+
+<MainLayout title={t.ciphers.title} locale={locale}>
+  <!-- Header -->
+  <section class="py-16 px-4 text-center">
+    <h1 class="font-display text-4xl md:text-5xl lg:text-6xl text-cipher-gold mb-4">
+      {t.ciphers.title}
+    </h1>
+    <p class="text-lg text-cipher-text/70 max-w-2xl mx-auto">
+      {t.ciphers.subtitle}
+    </p>
+  </section>
+
+  <!-- Interactive Decoder -->
+  <section class="py-12 px-4 bg-cipher-dark/30">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="font-display text-2xl text-cipher-gold mb-6">{t.ciphers.decoder.title}</h2>
+      <div class="card">
+        <CipherDecoder client:load locale={locale} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Cipher Types -->
+  <section class="py-16 px-4">
+    <div class="max-w-6xl mx-auto space-y-12">
+      {cipherTypes.map((cipher, index) => (
+        <div id={cipher.id} class="card scroll-mt-20">
+          <div class="flex items-start gap-4 mb-6">
+            <div class="flex-shrink-0 w-12 h-12 bg-cipher-gold/10 rounded-lg flex items-center justify-center">
+              <span class="font-display text-2xl text-cipher-gold">{index + 1}</span>
+            </div>
+            <div>
+              <h3 class="font-display text-2xl text-cipher-gold mb-1">
+                {cipher.name}
+              </h3>
+              <p class="text-sm text-cipher-muted">{cipher.episodes}</p>
+            </div>
+          </div>
+
+          <p class="text-cipher-text/80 mb-6">
+            {cipher.description}
+          </p>
+
+          <!-- How it works -->
+          <div class="bg-cipher-black/50 rounded-lg p-4 mb-6">
+            <h4 class="text-sm text-cipher-gold mb-2 font-medium">Como funciona:</h4>
+            <code class="text-cipher-green font-mono text-sm">{cipher.howto}</code>
+          </div>
+
+          <!-- Conversion Table -->
+          <div class="bg-cipher-black/50 rounded-lg p-4 mb-6 overflow-x-auto">
+            <h4 class="text-sm text-cipher-gold mb-2 font-medium">Tabela de Conversão:</h4>
+            <code class="text-cipher-text/70 font-mono text-xs whitespace-nowrap">{cipher.table}</code>
+          </div>
+
+          <!-- Example -->
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="bg-cipher-black/50 rounded-lg p-4">
+              <h4 class="text-sm text-cipher-muted mb-2">Texto Cifrado:</h4>
+              <code class="text-cipher-orange font-mono text-sm">{cipher.example.encoded}</code>
+            </div>
+            <div class="bg-cipher-black/50 rounded-lg p-4">
+              <h4 class="text-sm text-cipher-muted mb-2">Decodificado:</h4>
+              <code class="text-cipher-green font-mono text-sm">{cipher.example.decoded}</code>
+              {cipher.example.keyword && (
+                <p class="text-xs text-cipher-muted mt-2">
+                  Palavra-chave: <span class="text-cipher-gold">{cipher.example.keyword}</span>
+                </p>
+              )}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Vigenère Keywords Table -->
+  <section class="py-16 px-4 bg-cipher-dark/30">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="font-display text-2xl text-cipher-gold mb-6 text-center">
+        Palavras-chave Vigenère por Episódio
+      </h2>
+      <p class="text-center text-cipher-text/70 mb-8">
+        Cada episódio da Temporada 2 tem uma palavra-chave única escondida na animação.
+      </p>
+
+      <div class="card overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-cipher-gold/20">
+                <th class="text-left py-3 px-4 text-cipher-gold font-medium">Episódio</th>
+                <th class="text-left py-3 px-4 text-cipher-gold font-medium">Palavra-chave</th>
+              </tr>
+            </thead>
+            <tbody>
+              {vigenereKeywords.map((item, index) => (
+                <tr class={`border-b border-cipher-gold/10 ${index % 2 === 0 ? 'bg-cipher-black/20' : ''}`}>
+                  <td class="py-3 px-4 text-cipher-text/80">{item.episode}</td>
+                  <td class="py-3 px-4">
+                    <code class="text-cipher-green font-mono">{item.keyword}</code>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tips Section -->
+  <section class="py-16 px-4">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="font-display text-2xl text-cipher-gold mb-6 text-center">
+        Dicas para Decodificar
+      </h2>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="card">
+          <h3 class="text-lg text-cipher-gold mb-3 font-medium">Identifique a Cifra</h3>
+          <ul class="space-y-2 text-sm text-cipher-text/70">
+            <li>• <span class="text-cipher-green">Números separados por hífens?</span> → A1Z26</li>
+            <li>• <span class="text-cipher-green">Texto da T1 E1-6?</span> → Caesar</li>
+            <li>• <span class="text-cipher-green">Texto da T1 E7-13?</span> → Atbash</li>
+            <li>• <span class="text-cipher-green">Texto da T2?</span> → Vigenère</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 class="text-lg text-cipher-gold mb-3 font-medium">Encontre a Palavra-chave</h3>
+          <ul class="space-y-2 text-sm text-cipher-text/70">
+            <li>• Procure símbolos piscando nos créditos</li>
+            <li>• Observe o fundo durante cenas específicas</li>
+            <li>• Cheque páginas do Journal em quadros</li>
+            <li>• Use o decodificador para testar</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>

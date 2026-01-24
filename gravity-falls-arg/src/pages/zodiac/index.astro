@@ -1,0 +1,244 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import BillWheel from '../../components/BillWheel';
+import { getTranslation } from '../../i18n';
+
+const locale = 'pt-br';
+const t = getTranslation(locale);
+
+const symbolDetails = [
+  {
+    emoji: '🌲',
+    name: 'Pinheiro (Pine Tree)',
+    character: 'Dipper Pines',
+    description: 'O símbolo do boné de Dipper. Representa curiosidade, determinação e a busca incessante pela verdade. Dipper é o investigador do grupo, sempre procurando respostas para os mistérios de Gravity Falls.',
+    episodes: ['Tourist Trapped', 'Dreamscaperers', 'Weirdmageddon'],
+    quote: '"When life gives you lemons, extract the juice and use it to draw a treasure map in invisible ink."',
+  },
+  {
+    emoji: '⭐',
+    name: 'Estrela Cadente (Shooting Star)',
+    character: 'Mabel Pines',
+    description: 'Representa a personalidade brilhante e otimista de Mabel. Ela é a luz que ilumina os momentos mais sombrios, trazendo criatividade e alegria mesmo nas situações mais perigosas.',
+    episodes: ['The Time Traveler\'s Pig', 'Sock Opera', 'Weirdmageddon Part 2'],
+    quote: '"Do you have any idea what it\'s like to be denied the one person you\'ve loved your whole life?"',
+  },
+  {
+    emoji: '❓',
+    name: 'Interrogação (Question Mark)',
+    character: 'Soos Ramirez',
+    description: 'O símbolo na camiseta de Soos representa sua natureza curiosa e questionadora. Soos é leal, bem-intencionado e sempre pronto para ajudar, mesmo quando não entende completamente a situação.',
+    episodes: ['Soos and the Real Girl', 'Blendin\'s Game', 'Weirdmageddon'],
+    quote: '"Dude, stay calm. Let\'s just think about this... Panic! PANIC!"',
+  },
+  {
+    emoji: '🖐️',
+    name: 'Mão de Seis Dedos (Six-Fingered Hand)',
+    character: 'Stanford Pines',
+    description: 'A marca distintiva de Ford, o Autor dos Diários. Representa conhecimento proibido, sacrifício e o peso de saber demais. Ford passou 30 anos perdido em outras dimensões por causa de sua curiosidade.',
+    episodes: ['Not What He Seems', 'A Tale of Two Stans', 'Weirdmageddon'],
+    quote: '"I\'ve been to hundreds of different dimensions. You never know what new surprises await you around any corner."',
+  },
+  {
+    emoji: '🎩',
+    name: 'Fez',
+    character: 'Stanley Pines',
+    description: 'O chapéu icônico de Stan simboliza sua persona de showman e os segredos que ele guarda. Por 30 anos, Stan manteve o portal funcionando para trazer seu irmão de volta, provando que por trás da fachada está um coração leal.',
+    episodes: ['Dreamscaperers', 'Not What He Seems', 'Weirdmageddon Part 3'],
+    quote: '"Finally! After all these years... I\'m bringing my brother home!"',
+  },
+  {
+    emoji: '👓',
+    name: 'Óculos (Glasses)',
+    character: 'McGucket / Stanley (jovem)',
+    description: 'Representa visão e conhecimento. Está associado tanto a Fiddleford McGucket (que apagou suas próprias memórias) quanto ao jovem Stanley. Ambos tiveram suas vidas alteradas por eventos em Gravity Falls.',
+    episodes: ['Society of the Blind Eye', 'A Tale of Two Stans'],
+    quote: '"Old Man McGucket, local kook... That\'s the only part I can remember."',
+  },
+  {
+    emoji: '🧊',
+    name: 'Bolsa de Gelo (Ice Bag)',
+    character: 'Wendy Corduroy',
+    description: 'Simboliza a atitude "cool" e relaxada de Wendy. Ela sempre mantém a calma sob pressão e se provou uma aliada valiosa durante Weirdmageddon, liderando a resistência.',
+    episodes: ['Into the Bunker', 'The Last Mabelcorn', 'Weirdmageddon'],
+    quote: '"Later, dorks!"',
+  },
+  {
+    emoji: '🦙',
+    name: 'Lhama (Llama)',
+    character: 'Pacifica Northwest',
+    description: 'A lhama aparece no suéter que Mabel empresta para Pacifica no episódio final. Simboliza a redenção de Pacifica, que passou de antagonista para aliada crucial na derrota de Bill.',
+    episodes: ['Northwest Mansion Mystery', 'Weirdmageddon Part 3'],
+    quote: '"I\'m Pacifica Northwest. Last one to make it past the gate. The absolute worst."',
+  },
+  {
+    emoji: '⛤',
+    name: 'Pentagrama (Pentagram)',
+    character: 'Gideon Gleeful',
+    description: 'Representa a conexão de Gideon com magia negra e sua obsessão por poder. Gideon usou o Diário 2 para fins malignos, mas eventualmente se redimiu ajudando na batalha final.',
+    episodes: ['The Hand That Rocks the Mabel', 'Gideon Rises', 'Weirdmageddon'],
+    quote: '"The Mystery Shack is mine!"',
+  },
+  {
+    emoji: '💔',
+    name: 'Coração Costurado (Stitched Heart)',
+    character: 'Robbie Valentino',
+    description: 'Simboliza o coração partido e costurado de Robbie. Representa dor emocional, arte e a capacidade de curar. Robbie, apesar de suas falhas, participou do ritual para derrotar Bill.',
+    episodes: ['The Inconveniencing', 'Boyz Crazy', 'Weirdmageddon'],
+    quote: '"It\'s not a phase, mom!"',
+  },
+];
+---
+
+<MainLayout title={t.zodiac.title} locale={locale}>
+  <!-- Header -->
+  <section class="py-16 px-4 text-center">
+    <h1 class="font-display text-4xl md:text-5xl lg:text-6xl text-cipher-gold mb-4">
+      {t.zodiac.title}
+    </h1>
+    <p class="text-lg text-cipher-text/70 max-w-2xl mx-auto">
+      {t.zodiac.subtitle}
+    </p>
+  </section>
+
+  <!-- Interactive Wheel -->
+  <section class="py-12 px-4">
+    <div class="max-w-6xl mx-auto">
+      <BillWheel client:load locale={locale} />
+    </div>
+  </section>
+
+  <!-- Description -->
+  <section class="py-12 px-4 bg-cipher-dark/30">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="font-display text-2xl text-cipher-gold mb-6">A Profecia</h2>
+      <p class="text-cipher-text/80 leading-relaxed mb-6">
+        {t.zodiac.description}
+      </p>
+      <div class="card inline-block">
+        <p class="text-cipher-orange font-mono text-sm">
+          "When Bill comes into our realm, only one thing can stop him.<br/>
+          A circle of ten. A prophecy."
+        </p>
+        <p class="text-cipher-muted text-xs mt-2">— Stanford Pines</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Symbol Details -->
+  <section class="py-16 px-4">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="font-display text-3xl text-cipher-gold mb-8 text-center">
+        Os 10 Símbolos em Detalhe
+      </h2>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        {symbolDetails.map((symbol, index) => (
+          <div class="card group hover:border-cipher-gold/50">
+            <div class="flex items-start gap-4">
+              <div class="flex-shrink-0">
+                <div class="w-16 h-16 bg-cipher-gold/10 rounded-lg flex items-center justify-center text-3xl group-hover:bg-cipher-gold/20 transition-colors">
+                  {symbol.emoji}
+                </div>
+              </div>
+              <div class="flex-1 min-w-0">
+                <h3 class="font-display text-xl text-cipher-gold mb-1">
+                  {symbol.name}
+                </h3>
+                <p class="text-cipher-orange font-medium text-sm mb-3">
+                  {symbol.character}
+                </p>
+                <p class="text-cipher-text/70 text-sm leading-relaxed mb-4">
+                  {symbol.description}
+                </p>
+
+                <!-- Episodes -->
+                <div class="mb-3">
+                  <p class="text-xs text-cipher-muted mb-1">Episódios Importantes:</p>
+                  <div class="flex flex-wrap gap-1">
+                    {symbol.episodes.map((ep) => (
+                      <span class="text-xs bg-cipher-gold/10 text-cipher-gold px-2 py-1 rounded">
+                        {ep}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <!-- Quote -->
+                <blockquote class="text-xs italic text-cipher-muted border-l-2 border-cipher-gold/30 pl-3">
+                  {symbol.quote}
+                </blockquote>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- The Ritual -->
+  <section class="py-16 px-4 bg-cipher-dark/30">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="font-display text-2xl text-cipher-gold mb-6 text-center">
+        O Ritual de Weirdmageddon
+      </h2>
+
+      <div class="card">
+        <p class="text-cipher-text/80 mb-6">
+          No episódio final "Weirdmageddon Part 3: Take Back The Falls", os dez
+          personagens do Zodíaco precisavam se unir em um círculo e dar as mãos
+          para invocar um antigo ritual capaz de derrotar Bill Cipher.
+        </p>
+
+        <div class="bg-cipher-black/50 rounded-lg p-6 mb-6">
+          <h3 class="text-lg text-cipher-gold mb-4">Ordem no Círculo:</h3>
+          <div class="flex flex-wrap justify-center gap-4">
+            {['🌲', '⭐', '❓', '🖐️', '🎩', '👓', '🧊', '🦙', '⛤', '💔'].map((emoji, i) => (
+              <div class="flex flex-col items-center">
+                <span class="text-3xl mb-1">{emoji}</span>
+                <span class="text-xs text-cipher-muted">{i + 1}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="bg-red-500/10 border border-red-500/30 rounded-lg p-4">
+          <h3 class="text-red-400 font-medium mb-2">⚠️ Spoiler: O Ritual Falhou</h3>
+          <p class="text-cipher-text/70 text-sm">
+            Stan e Ford começaram a brigar no momento crucial, quebrando o círculo.
+            Bill foi derrotado de outra forma: Stan permitiu que Bill entrasse em
+            sua mente, e então Ford usou a pistola de memória para apagar a mente
+            de Stan — destruindo Bill no processo.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Easter Egg -->
+  <section class="py-8 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <p class="text-cipher-muted text-sm font-mono">
+        <!-- Atbash cipher: THE WHEEL HAS POWER -->
+        GSV DSVVO SZH KLDVI
+      </p>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fadeIn {
+    animation: fadeIn 0.3s ease-out;
+  }
+</style>
