@@ -28,7 +28,8 @@ export const locales: Locale[] = ['pt-br', 'en'];
 
 export function getLocalizedPath(path: string, locale: Locale): string {
   const base = basePath.endsWith('/') ? basePath.slice(0, -1) : basePath;
-  if (locale === defaultLocale) {
+  // Só a página inicial existe em inglês; as demais levam à versão em português.
+  if (locale === defaultLocale || path !== '/') {
     return `${base}${path}`;
   }
   return `${base}/${locale}${path}`;

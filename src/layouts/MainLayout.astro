@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
-import { getTranslation, type Locale } from '../i18n';
+import { getTranslation, basePath, type Locale } from '../i18n';
 
 interface Props {
   title?: string;
@@ -41,8 +41,7 @@ const pageDescription = description || t.site.description;
     <meta name="twitter:description" content={pageDescription} />
 
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/svg+xml" href={`${basePath.replace(/\/$/, '')}/favicon.svg`} />
 
     <!-- Theme Color -->
     <meta name="theme-color" content="#FFD700" />
