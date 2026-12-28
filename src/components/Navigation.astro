@@ -1,5 +1,5 @@
 ---
-import { getTranslation, type Locale, locales, getLocalizedPath, basePath } from '../i18n';
+import { getTranslation, type Locale, locales, getLocalizedPath, basePath, defaultLocale } from '../i18n';
 
 interface Props {
   locale: Locale;
@@ -68,7 +68,7 @@ const navItems = [
         <div class="flex items-center gap-1 border border-cipher-gold/30 rounded px-2 py-1">
           {locales.map((loc) => (
             <a
-              href={getLocalizedPath(currentPath, loc)}
+              href={getLocalizedPath(loc === defaultLocale ? currentPath : '/', loc)}
               class:list={[
                 'px-2 py-1 text-xs font-mono uppercase rounded transition-colors',
                 locale === loc
